@@ -55,13 +55,30 @@ export default async function CoursePage({ params }: Props) {
 
       <section className="section">
         <div className="container detail">
-          <div>
+          <div className="course-body">
             {course.description && (<><h2>Overview</h2><p>{course.description}</p></>)}
-            {course.outcomes?.length ? (<><h2>What you will learn</h2><ul>{course.outcomes.map((item) => <li key={item}>{item}</li>)}</ul></>) : null}
-            {course.curriculum?.length ? (<><h2>Curriculum</h2><ol>{course.curriculum.map((item) => <li key={item}>{item}</li>)}</ol></>) : null}
+            {course.audience && (<><h2>Who it is for</h2><p>{course.audience}</p></>)}
             {course.prerequisites && (<><h2>Prerequisites</h2><p>{course.prerequisites}</p></>)}
+            {course.curriculum?.length ? (
+              <>
+                <h2>Curriculum</h2>
+                <ol className="modules">
+                  {course.curriculum.map((item) => {
+                    const [name, ...topics] = item.split(": ");
+                    return (
+                      <li key={item}>
+                        <h3>{name}</h3>
+                        {topics.length > 0 && <p>{topics.join(": ")}</p>}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </>
+            ) : null}
+            {course.tools?.length ? (<><h2>Tools and technologies</h2><ul className="tags">{course.tools.map((item) => <li key={item}>{item}</li>)}</ul></>) : null}
+            {course.outcomes?.length ? (<><h2>What you will be able to do</h2><ul>{course.outcomes.map((item) => <li key={item}>{item}</li>)}</ul></>) : null}
             <h2>Ask about this course</h2>
-            <p>Contact us for the current curriculum, prerequisites, delivery mode, batch dates and fees.</p>
+            <p>The syllabus may be updated. Contact us to confirm the current curriculum, delivery mode and batch dates.</p>
             <CourseView course={course} url={`${site.url}/courses/${course.slug}`} />
           </div>
           <aside className="factbox">

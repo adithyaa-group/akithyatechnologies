@@ -7,7 +7,38 @@
     "durationDays": 365,
     "domain": "Web Development",
     "status": "Program Offering",
-    "published": true
+    "published": true,
+    "description": "A year-long program in building web applications with JavaScript from end to end: MongoDB, Express, React and Node.js. It starts with web basics and finishes with a deployed full stack project.",
+    "audience": "Students and early-career learners who want to work as web or full stack developers.",
+    "prerequisites": "Basic computer skills. No prior programming experience is needed.",
+    "curriculum": [
+      "Web foundations: HTML, CSS, responsive layouts, accessibility basics",
+      "JavaScript: language fundamentals, DOM, events, asynchronous programming, ES modules",
+      "Developer workflow: Git, GitHub, command line, debugging",
+      "React: components, state, hooks, routing, forms, calling APIs",
+      "Node.js and Express: server basics, REST APIs, middleware, validation, error handling",
+      "MongoDB: data modelling, queries, indexing, aggregation, Mongoose",
+      "Authentication and security: sessions, tokens, password hashing, common web vulnerabilities",
+      "Testing and deployment: unit and API testing, environment settings, cloud hosting",
+      "Capstone project: plan, build, test and deploy a complete MERN application"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Git",
+      "Postman"
+    ],
+    "outcomes": [
+      "Build responsive user interfaces with React",
+      "Design and secure REST APIs with Node.js and Express",
+      "Model and query data in MongoDB",
+      "Deploy a full stack application and manage its code with Git"
+    ]
   },
   {
     "slug": "python-full-stack",
@@ -17,7 +48,38 @@
     "durationDays": 365,
     "domain": "Python",
     "status": "Program Offering",
-    "published": true
+    "published": true,
+    "description": "A year-long program covering Python programming, front-end development, Django back ends and databases, ending in a deployed web application.",
+    "audience": "Students and early-career learners who want to develop web applications with Python.",
+    "prerequisites": "Basic computer skills. No prior programming experience is needed.",
+    "curriculum": [
+      "Python programming: syntax, data structures, functions, modules, object-oriented programming",
+      "Problem solving: basic algorithms, complexity, exception handling, file handling",
+      "Web foundations: HTML, CSS, JavaScript, responsive design",
+      "Databases: relational design, SQL queries, joins, transactions",
+      "Django: models, views, templates, forms, admin, authentication",
+      "APIs: REST principles, Django REST Framework, serialisation, permissions",
+      "React: components, state, routing, connecting to a Django API",
+      "Testing and deployment: automated tests, Git, environment settings, cloud hosting",
+      "Capstone project: plan, build, test and deploy a complete Python web application"
+    ],
+    "tools": [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "PostgreSQL",
+      "Git"
+    ],
+    "outcomes": [
+      "Write clean, structured Python programs",
+      "Build database-backed applications with Django",
+      "Create REST APIs and connect them to a React front end",
+      "Test and deploy a web application"
+    ]
   },
   {
     "slug": "combined-ai-ml",
@@ -27,7 +89,39 @@
     "durationDays": 365,
     "domain": "AI & ML",
     "status": "Program Offering",
-    "published": true
+    "published": true,
+    "description": "A year-long program that covers Machine Learning and Artificial Intelligence together, from Python and mathematics through to deep learning, language models and deployment.",
+    "audience": "Learners who want broad coverage of both AI and ML rather than one of them.",
+    "prerequisites": "Comfort with school-level mathematics. Programming experience helps but Python is taught from the start.",
+    "curriculum": [
+      "Python for data work: core Python, NumPy, pandas, visualisation",
+      "Mathematics: linear algebra, calculus essentials, probability, statistics",
+      "Machine learning: regression, classification, clustering, model evaluation, feature engineering",
+      "AI foundations: search, problem representation, reasoning, planning",
+      "Deep learning: neural networks, training, convolutional and sequence models",
+      "Computer vision and natural language processing: images, text, transformers",
+      "Generative AI: large language models, prompting, retrieval-augmented generation",
+      "Deployment: serving models through APIs, containers, monitoring, responsible AI",
+      "Capstone project: take an AI solution from data to a working application"
+    ],
+    "tools": [
+      "Python",
+      "NumPy",
+      "pandas",
+      "scikit-learn",
+      "PyTorch",
+      "TensorFlow",
+      "Hugging Face",
+      "FastAPI",
+      "Docker",
+      "Git"
+    ],
+    "outcomes": [
+      "Prepare data and train machine learning models",
+      "Build and evaluate deep learning models for images and text",
+      "Create applications that use large language models",
+      "Deploy a model and explain its limitations"
+    ]
   },
   {
     "slug": "artificial-intelligence",
@@ -36,7 +130,37 @@
     "durationDays": 365,
     "domain": "AI & ML",
     "status": "Program Offering",
-    "published": true
+    "published": true,
+    "description": "A year-long program focused on how intelligent systems search, reason, learn, see and work with language, including modern generative AI.",
+    "audience": "Learners who want to build intelligent applications, especially with deep learning and language models.",
+    "prerequisites": "Comfort with school-level mathematics. Programming experience helps but Python is taught from the start.",
+    "curriculum": [
+      "Python programming: core language, data structures, working with libraries",
+      "Mathematics for AI: linear algebra, probability, optimisation basics",
+      "Classical AI: search, constraint solving, knowledge representation, planning",
+      "Machine learning essentials: supervised and unsupervised learning, evaluation",
+      "Deep learning: neural networks, regularisation, transfer learning",
+      "Computer vision: image classification, object detection",
+      "Natural language processing: text processing, embeddings, transformers",
+      "Generative AI and agents: language models, retrieval, tool use, evaluation",
+      "Responsible AI and capstone project: bias, safety, privacy, and a complete AI application"
+    ],
+    "tools": [
+      "Python",
+      "NumPy",
+      "PyTorch",
+      "TensorFlow",
+      "OpenCV",
+      "Hugging Face",
+      "FastAPI",
+      "Git"
+    ],
+    "outcomes": [
+      "Choose a suitable AI technique for a problem",
+      "Build vision and language applications",
+      "Work with generative AI models and check their output",
+      "Consider bias, safety and privacy in AI systems"
+    ]
   },
   {
     "slug": "machine-learning",
@@ -45,7 +169,39 @@
     "durationDays": 365,
     "domain": "AI & ML",
     "status": "Program Offering",
-    "published": true
+    "published": true,
+    "description": "A year-long program focused on learning from data: statistics, model building, evaluation and putting models into use.",
+    "audience": "Learners who enjoy data and mathematics and want to build predictive models.",
+    "prerequisites": "Comfort with school-level mathematics. Programming experience helps but Python is taught from the start.",
+    "curriculum": [
+      "Python for data work: core Python, NumPy, pandas, visualisation",
+      "Mathematics and statistics: linear algebra, probability, hypothesis testing",
+      "Data preparation: cleaning, exploration, feature engineering",
+      "Supervised learning: linear and logistic regression, trees, ensembles, support vector machines",
+      "Unsupervised learning: clustering, dimensionality reduction, anomaly detection",
+      "Model evaluation: cross-validation, metrics, tuning, avoiding data leakage",
+      "Specialised topics: time series, recommendation systems, neural network basics",
+      "MLOps: experiment tracking, model serving, containers, monitoring",
+      "Capstone project: frame a problem, build a model and deploy it"
+    ],
+    "tools": [
+      "Python",
+      "NumPy",
+      "pandas",
+      "scikit-learn",
+      "XGBoost",
+      "Jupyter",
+      "MLflow",
+      "FastAPI",
+      "Docker",
+      "Git"
+    ],
+    "outcomes": [
+      "Turn a real problem into a machine learning task",
+      "Build, tune and compare models",
+      "Evaluate results honestly with suitable metrics",
+      "Serve and monitor a trained model"
+    ]
   },
   {
     "slug": "java-full-stack",
@@ -54,7 +210,40 @@
     "durationDays": 365,
     "domain": "Java",
     "status": "Program Offering",
-    "published": true
+    "published": true,
+    "description": "A year-long program in Java application development with Spring Boot back ends, relational databases and a React front end.",
+    "audience": "Students and early-career learners aiming for Java or enterprise application development.",
+    "prerequisites": "Basic computer skills. No prior programming experience is needed.",
+    "curriculum": [
+      "Core Java: syntax, object-oriented programming, exceptions, collections",
+      "Advanced Java: generics, streams, concurrency, file handling",
+      "Databases: SQL, schema design, JDBC, transactions",
+      "Web foundations: HTML, CSS, JavaScript, responsive design",
+      "Spring and Spring Boot: dependency injection, REST APIs, validation",
+      "Data access and security: JPA, Hibernate, Spring Security",
+      "React: components, state, routing, connecting to a Java API",
+      "Testing and deployment: JUnit, build tools, Git, containers, cloud hosting",
+      "Capstone project: plan, build, test and deploy a complete Java application"
+    ],
+    "tools": [
+      "Java",
+      "Spring Boot",
+      "Hibernate",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Maven",
+      "JUnit",
+      "Git"
+    ],
+    "outcomes": [
+      "Write object-oriented Java applications",
+      "Build secure REST APIs with Spring Boot",
+      "Persist data with SQL and JPA",
+      "Connect a React front end and deploy the application"
+    ]
   },
   {
     "slug": "devops-engineering",
@@ -63,7 +252,43 @@
     "durationDays": 365,
     "domain": "DevOps/Cloud",
     "status": "Program Offering",
-    "published": true
+    "published": true,
+    "description": "A year-long program on how software is built, shipped and kept running: Linux, automation, CI/CD, containers, cloud and monitoring.",
+    "audience": "Learners interested in infrastructure, automation and cloud operations.",
+    "prerequisites": "Basic computer skills. Some familiarity with the command line or programming helps.",
+    "curriculum": [
+      "Linux: file system, permissions, processes, services",
+      "Networking: IP, DNS, HTTP, firewalls, load balancing",
+      "Scripting: Bash and Python for automation",
+      "Version control: Git workflows, code review",
+      "CI/CD: automated build, test and release pipelines",
+      "Containers: Docker images, networking, Kubernetes",
+      "Cloud: compute, storage, networking, identity and access",
+      "Infrastructure as code: Terraform, configuration management with Ansible",
+      "Monitoring and security: logs, metrics, alerts, secrets, incident response",
+      "Capstone project: build a pipeline that deploys and monitors an application"
+    ],
+    "tools": [
+      "Linux",
+      "Bash",
+      "Python",
+      "Git",
+      "Jenkins",
+      "GitHub Actions",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Ansible",
+      "AWS",
+      "Prometheus",
+      "Grafana"
+    ],
+    "outcomes": [
+      "Administer Linux servers and automate routine work",
+      "Build CI/CD pipelines",
+      "Run applications in containers and the cloud",
+      "Define infrastructure as code and monitor it"
+    ]
   },
   {
     "slug": "data-analytics",
@@ -72,6 +297,36 @@
     "durationDays": 365,
     "domain": "Data Analytics",
     "status": "Program Offering",
-    "published": true
+    "published": true,
+    "description": "A year-long program on turning raw data into clear decisions using spreadsheets, SQL, Python, statistics and dashboards.",
+    "audience": "Learners from technical or non-technical backgrounds who want to work with data.",
+    "prerequisites": "Basic computer skills. No prior programming experience is needed.",
+    "curriculum": [
+      "Spreadsheets: formulas, lookups, pivot tables, charts",
+      "SQL: filtering, joins, grouping, window functions",
+      "Statistics: descriptive statistics, probability, sampling, hypothesis testing",
+      "Python for analysis: core Python, pandas, NumPy",
+      "Data cleaning: missing values, duplicates, combining sources",
+      "Visualisation: chart selection, Matplotlib, Seaborn",
+      "Business intelligence: Power BI and Tableau dashboards, data modelling",
+      "Communication: defining metrics, reporting findings, presenting recommendations",
+      "Capstone project: analyse a dataset from question to dashboard"
+    ],
+    "tools": [
+      "Excel",
+      "SQL",
+      "MySQL",
+      "Python",
+      "pandas",
+      "Power BI",
+      "Tableau",
+      "Jupyter"
+    ],
+    "outcomes": [
+      "Query and clean data from several sources",
+      "Apply statistics to answer business questions",
+      "Build interactive dashboards",
+      "Explain findings clearly to non-technical readers"
+    ]
   }
 ]

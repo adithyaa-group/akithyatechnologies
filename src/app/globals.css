@@ -1,5 +1,5 @@
 :root {
-  --navy: #0b1f3a;
+  --navy: #0e1523;
   --blue: #1e88e5;
   --blue-strong: #1362ad;
   --cyan: #28b9e8;
@@ -48,8 +48,8 @@ a { color: var(--blue-strong); text-underline-offset: 3px; }
 .header-bar { padding-block: 0.7rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; min-height: 68px; }
 .brand { text-decoration: none; }
 .logo { display: inline-flex; align-items: center; gap: 0.6rem; }
-.logo-text { font: 700 1.05rem var(--heading); color: var(--white); }
-.logo-text span { font-weight: 400; color: #b7c9de; }
+.logo-emblem { width: auto; height: 54px; }
+.logo-wordmark { width: 210px; height: auto; }
 .nav { display: flex; align-items: center; gap: 1.5rem; }
 .nav > a:not(.button), .dropdown > button { background: none; border: 0; padding: 0.5rem 0; color: #e4edf7; font: 500 0.95rem var(--body); text-decoration: none; cursor: pointer; }
 .nav > a:not(.button):hover, .dropdown > button:hover, .nav > a[aria-current="page"] { color: var(--cyan); }
@@ -65,12 +65,7 @@ a { color: var(--blue-strong); text-underline-offset: 3px; }
 .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
 .hero-brandline { color: var(--cyan); font-weight: 600; }
 .hero-lead { font-size: 1.15rem; max-width: 52ch; margin-bottom: 2rem; }
-.index-panel { background: var(--white); border-radius: var(--radius); border-top: 4px solid var(--amber); padding: 1.25rem 1.5rem 0.75rem; }
-.index-panel h2 { font-size: 1.05rem; }
-.index-panel ul { list-style: none; margin: 0; padding: 0; }
-.index-panel li { border-top: 1px solid var(--line); }
-.index-panel a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; color: var(--text); text-decoration: none; }
-.index-panel a:hover { color: var(--blue-strong); }
+.hero-emblem { width: 100%; max-width: 440px; height: auto; justify-self: center; filter: drop-shadow(0 0 45px rgb(40 185 232 / 25%)); }
 
 .stats { background: var(--pale); border-bottom: 1px solid var(--line); }
 .stats dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-block: 0; padding-block: 1.75rem; }
@@ -138,6 +133,17 @@ input, select, textarea { width: 100%; min-height: 44px; padding: 0.55rem 0.7rem
 .factbox dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
 .factbox .button { width: 100%; text-align: center; }
 
+.course-body h2 { margin-top: 2.25rem; font-size: 1.4rem; }
+.course-body h2:first-child { margin-top: 0; }
+.modules { list-style: none; counter-reset: module; margin: 0; padding: 0; }
+.modules li { counter-increment: module; display: grid; grid-template-columns: 3rem minmax(0, 1fr); border-top: 1px solid var(--line); padding: 0.9rem 0; }
+.modules li::before { content: counter(module, decimal-leading-zero); grid-row: span 2; font: 500 0.95rem var(--mono); color: var(--blue-strong); }
+.modules h3 { margin: 0; font-size: 1.05rem; }
+.modules p { margin: 0.25rem 0 0; color: var(--muted); }
+.modules p::first-letter { text-transform: uppercase; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
+.tags li { background: var(--pale); border: 1px solid var(--line); border-radius: 5px; padding: 0.2rem 0.7rem; font-size: 0.9rem; }
+
 .prose { max-width: 760px; }
 .prose h2 { margin-top: 2rem; font-size: 1.35rem; }
 .faq { border-bottom: 1px solid var(--line); padding: 0.9rem 0; }
@@ -179,6 +185,9 @@ input, select, textarea { width: 100%; min-height: 44px; padding: 0.55rem 0.7rem
 }
 
 @media (max-width: 520px) {
+  .logo-emblem { height: 44px; }
+  .logo-wordmark { width: 160px; }
+  .hero-emblem { max-width: 260px; }
   .steps, .footer-grid { grid-template-columns: 1fr; }
   .filters { grid-template-columns: minmax(0, 1fr); }
 }

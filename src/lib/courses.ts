@@ -16,6 +16,8 @@ const courseSchema = z.object({
   outcomes: z.array(z.string()).optional(),
   curriculum: z.array(z.string()).optional(),
   prerequisites: z.string().optional(),
+  audience: z.string().optional(),
+  tools: z.array(z.string()).optional(),
   deliveryMode: z.string().optional(),
   seoTitle: z.string().optional(),
   metaDescription: z.string().optional(),

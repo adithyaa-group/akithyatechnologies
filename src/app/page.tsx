@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import CourseCard from "@/components/CourseCard";
 import { catalogueFacts, courses } from "@/lib/courses";
 import { DOMAINS } from "@/lib/domains";
 import { site } from "@/lib/site";
+import emblem from "../../public/brand/emblem.png";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -32,19 +34,7 @@ export default function Home() {
               <Link href="/contact" className="button button-ghost">Talk to Akithya</Link>
             </div>
           </div>
-          <nav className="index-panel" aria-label="365-day programs">
-            <h2>365-day programs</h2>
-            <ul>
-              {flagship.map((course) => (
-                <li key={course.slug}>
-                  <Link href={`/courses/${course.slug}`}>
-                    <span>{course.title}</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <Image src={emblem} alt="" className="hero-emblem" sizes="(max-width: 960px) 260px, 440px" priority />
         </div>
       </section>
 

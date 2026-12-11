@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const DOMAINS = ["Web Development", "Programming", "Java", "Python", "Database", "Systems", "DevOps/Cloud", "Data Analytics", "AI & ML", "Freelancing & Digital Skills"];
 const STATUSES = ["Fixed", "Optional", "Program Offering"];
-const LISTS = ["outcomes", "curriculum"];
+const LISTS = ["outcomes", "curriculum", "tools"];
 
 function parseCsv(text) {
   const rows = [];
@@ -64,6 +64,7 @@ rows.forEach((cells, index) => {
 
   const previous = existing.find((c) => c.code === code || c.title.toLowerCase() === raw.title.toLowerCase());
   const course = {
+    ...previous,
     slug: raw.slug || previous?.slug || slugify(raw.title),
     code,
     title: raw.title,
@@ -73,7 +74,7 @@ rows.forEach((cells, index) => {
     status: raw.status,
     published: !["false", "no", "0"].includes((raw.published || "").toLowerCase()),
   };
-  for (const key of ["specialization", "description", "prerequisites", "deliveryMode"]) {
+  for (const key of ["specialization", "description", "audience", "prerequisites", "deliveryMode"]) {
     if (raw[key]) course[key] = raw[key];
   }
   for (const key of LISTS) {

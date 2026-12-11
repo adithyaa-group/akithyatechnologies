@@ -4,7 +4,7 @@ import PageHead from "@/components/PageHead";
 
 export const metadata: Metadata = {
   title: "FAQs",
-  description: "Answers about course durations, catalogue labels, enquiries, prerequisites and fees at Akithya Technologies.",
+  description: "Answers about course durations, catalogue labels, enquiries, prerequisites and delivery at Akithya Technologies.",
   alternates: { canonical: "/faqs" },
 };
 
@@ -12,8 +12,8 @@ const faqs = [
   ["How long are the courses?", "Flagship programs are listed as 365 days. Short courses are listed as 30 or 45 days."],
   ["What do “Fixed” and “Optional” mean?", "They are labels used in our course catalogue. Ask us how they apply to the course you are considering."],
   ["How do I enrol?", "Start by sending an enquiry with the course you are interested in. Our team will contact you about the next steps."],
-  ["Are there prerequisites?", "These depend on the course. Include your background in your enquiry so we can advise you."],
-  ["How are courses delivered, and what are the fees?", "Please enquire for the current delivery mode, batch dates and fees."],
+  ["Are there prerequisites?", "Each course page lists them where available. Include your background in your enquiry so we can advise you."],
+  ["How are courses delivered?", "Please enquire for the current delivery mode and batch dates."],
 ];
 
 export default function FaqPage() {
