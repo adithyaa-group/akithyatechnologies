@@ -1,0 +1,40 @@
+import Link from "next/link";
+import { site } from "@/lib/site";
+import Logo from "./Logo";
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container footer-grid">
+        <div>
+          <Logo />
+          <p>{site.brandLine}</p>
+        </div>
+        <nav aria-label="Courses">
+          <h2>Courses</h2>
+          <Link href="/courses">All courses</Link>
+          <Link href="/courses?type=flagship">365-day programs</Link>
+          <Link href="/courses?type=short">Short courses</Link>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <Link href="/about">About</Link>
+          <Link href="/faqs">FAQs</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <Link href="/contact">Send an enquiry</Link>
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+          {site.phone && <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>}
+          {site.whatsapp && (
+            <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          )}
+          {site.address && <p>{site.address}</p>}
+        </div>
+      </div>
+      <div className="container footer-note">© {new Date().getFullYear()} {site.name}</div>
+    </footer>
+  );
+}

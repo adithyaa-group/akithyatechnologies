@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "mern-stack",
+    "code": "MRN",
+    "title": "MERN Stack",
+    "type": "flagship",
+    "durationDays": 365,
+    "domain": "Web Development",
+    "status": "Program Offering",
+    "published": true
+  },
+  {
+    "slug": "python-full-stack",
+    "code": "PFS",
+    "title": "Python Full Stack",
+    "type": "flagship",
+    "durationDays": 365,
+    "domain": "Python",
+    "status": "Program Offering",
+    "published": true
+  },
+  {
+    "slug": "combined-ai-ml",
+    "code": "AIM",
+    "title": "Combined AI + ML",
+    "type": "flagship",
+    "durationDays": 365,
+    "domain": "AI & ML",
+    "status": "Program Offering",
+    "published": true
+  },
+  {
+    "slug": "artificial-intelligence",
+    "title": "Artificial Intelligence",
+    "type": "flagship",
+    "durationDays": 365,
+    "domain": "AI & ML",
+    "status": "Program Offering",
+    "published": true
+  },
+  {
+    "slug": "machine-learning",
+    "title": "Machine Learning",
+    "type": "flagship",
+    "durationDays": 365,
+    "domain": "AI & ML",
+    "status": "Program Offering",
+    "published": true
+  },
+  {
+    "slug": "java-full-stack",
+    "title": "Java Full Stack",
+    "type": "flagship",
+    "durationDays": 365,
+    "domain": "Java",
+    "status": "Program Offering",
+    "published": true
+  },
+  {
+    "slug": "devops-engineering",
+    "title": "DevOps Engineering",
+    "type": "flagship",
+    "durationDays": 365,
+    "domain": "DevOps/Cloud",
+    "status": "Program Offering",
+    "published": true
+  },
+  {
+    "slug": "data-analytics",
+    "title": "Data Analytics",
+    "type": "flagship",
+    "durationDays": 365,
+    "domain": "Data Analytics",
+    "status": "Program Offering",
+    "published": true
+  }
+]
