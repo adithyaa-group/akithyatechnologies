@@ -5,7 +5,7 @@ import CourseCard from "@/components/CourseCard";
 import CourseView from "@/components/CourseView";
 import PageHead from "@/components/PageHead";
 import { courses, getCourse, relatedCourses, typeLabel } from "@/lib/courses";
-import { DOMAINS } from "@/lib/domains";
+import { domainOf } from "@/lib/domains";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,7 +33,7 @@ export default async function CoursePage({ params }: Props) {
   const course = getCourse((await params).slug);
   if (!course) notFound();
 
-  const domain = DOMAINS.find((d) => d.name === course.domain)!;
+  const domain = domainOf(course.domain);
   const facts = [
     ["Course code", course.code],
     ["Type", typeLabel(course)],

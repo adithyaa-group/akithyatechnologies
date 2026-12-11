@@ -17,6 +17,7 @@ export default function CourseCard({ course, location }: { course: Course; locat
       <h3>
         <Link href={`/courses/${course.slug}`} onClick={cta("title")}>{course.title}</Link>
       </h3>
+      {course.specialization && <p className="card-spec">{course.specialization}</p>}
       <dl className="card-meta">
         <div><dt>Domain</dt><dd>{course.domain}</dd></div>
         <div><dt>Status</dt><dd>{course.status}</dd></div>

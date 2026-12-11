@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import type { Course } from "@/lib/courses";
-import { DOMAINS } from "@/lib/domains";
+import { DOMAINS, domainOf } from "@/lib/domains";
 import CourseCard from "./CourseCard";
 
 const PAGE_SIZE = 12;
@@ -30,14 +30,13 @@ export default function Catalogue({ courses }: { courses: Course[] }) {
 
   const results = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const domainName = DOMAINS.find((d) => d.slug === domain)?.name;
     const list = courses.filter((course) => {
-      const haystack = [course.title, course.code, course.domain, course.specialization].join(" ").toLowerCase();
+      const haystack = [course.title, course.code, course.domain, domainOf(course.domain).name, course.specialization].join(" ").toLowerCase();
       return (
         words.every((word) => haystack.includes(word)) &&
         (!duration || String(course.durationDays) === duration) &&
         (!type || course.type === type) &&
-        (!domain || course.domain === domainName) &&
+        (!domain || domainOf(course.domain).slug === domain) &&
         (!status || course.status === status)
       );
     });
@@ -79,7 +78,7 @@ export default function Catalogue({ courses }: { courses: Course[] }) {
       <form className="filters" role="search" onSubmit={(event) => event.preventDefault()}>
         <label className="filters-search">
           Search
-          <input type="search" value={query} placeholder="Course name, code or domain" onChange={(e) => update("q", e.target.value)} />
+          <input type="search" value={query} placeholder="Course name, code, domain or specialization" onChange={(e) => update("q", e.target.value)} />
         </label>
         {filters.map((filter) => (
           <label key={filter.key}>

@@ -81,24 +81,24 @@ The free plan sleeps when idle, so the first visit afterwards is slow. Use a pai
 
 Courses live in `data/courses.json`. The build fails on invalid data or duplicate codes.
 
-To load the full catalogue of 57:
+All 57 catalogue offerings are loaded. To edit many at once:
 
-1. Fill in `data/courses.template.csv` (open it in Excel or Google Sheets, save as CSV).
-2. List **all** courses, including the 8 flagship programs. The import replaces the list, but keeps existing details for matching courses where a cell is blank.
-3. Run `npm run import:courses -- path/to/file.csv`.
+1. Open `data/courses.csv` in Excel or Google Sheets, edit it and save as CSV (UTF-8).
+2. Keep **all** courses in the file. The import replaces the list.
+3. Run `npm run import:courses -- data/courses.csv`.
 4. Check with `npm run dev`, commit and push.
+
+For a single change, edit `data/courses.json` directly. The CSV is not updated automatically.
 
 | Column | Value |
 | --- | --- |
 | code | Unique 3 letters |
 | type | `flagship` or `short` |
 | durationDays | `30`, `45` or `365` |
-| domain | Web Development, Programming, Java, Python, Database, Systems, DevOps/Cloud, Data Analytics, AI & ML, Freelancing & Digital Skills |
+| domain | A catalogue domain label. `src/lib/domains.ts` groups them into domain pages |
 | status | Fixed, Optional or Program Offering |
 | published | `false` hides the course |
 | outcomes, curriculum, tools | Separate items with `\|`. Write a module as `Name: topics` |
-
-The course count notice on the catalogue page disappears once 57 are published.
 
 ## 5. Operations
 
@@ -110,9 +110,7 @@ The course count notice on the catalogue page disappears once 57 are published.
 
 ## 6. Confirm before launch
 
-- [ ] Full 57-course list loaded and checked against the catalogue
-- [ ] Flagship course codes and domains confirmed
-- [ ] Flagship syllabus, tools, prerequisites and outcomes approved by the academic team
+- [ ] Course overviews, curricula, tools, prerequisites and outcomes approved by the academic team (the catalogue does not contain them)
 - [ ] Hero headline and page copy approved
 - [ ] Contact details and enquiry owner confirmed
 - [ ] Privacy notice and terms approved, retention period added, then `LEGAL_APPROVED=true`

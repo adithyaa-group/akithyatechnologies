@@ -5,9 +5,9 @@ import { useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
 import { enquirySchema, fieldErrors, type FieldErrors } from "@/lib/enquiry-schema";
 
-type Option = { slug: string; label: string };
+type Group = { label: string; options: { slug: string; label: string }[] };
 
-export default function EnquiryForm({ options, selected }: { options: Option[]; selected: string }) {
+export default function EnquiryForm({ groups, selected }: { groups: Group[]; selected: string }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [failure, setFailure] = useState("");
@@ -109,8 +109,12 @@ export default function EnquiryForm({ options, selected }: { options: Option[]; 
         <label htmlFor="course">Course of interest</label>
         <select {...field("course")} defaultValue={selected}>
           <option value="">General enquiry</option>
-          {options.map((option) => (
-            <option key={option.slug} value={option.slug}>{option.label}</option>
+          {groups.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.options.map((option) => (
+                <option key={option.slug} value={option.slug}>{option.label}</option>
+              ))}
+            </optgroup>
           ))}
         </select>
       </div>

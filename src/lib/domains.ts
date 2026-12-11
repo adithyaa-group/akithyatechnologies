@@ -1,14 +1,18 @@
 export const DOMAINS = [
-  { name: "Web Development", slug: "web-development" },
-  { name: "Programming", slug: "programming" },
-  { name: "Java", slug: "java" },
-  { name: "Python", slug: "python" },
-  { name: "Database", slug: "database" },
-  { name: "Systems", slug: "systems" },
-  { name: "DevOps/Cloud", slug: "devops-cloud" },
-  { name: "Data Analytics", slug: "data-analytics" },
-  { name: "AI & ML", slug: "ai-ml" },
-  { name: "Freelancing & Digital Skills", slug: "freelancing-digital-skills" },
+  { name: "Web Development", slug: "web-development", labels: ["Web Development", "MERN Stack"] },
+  { name: "Programming", slug: "programming", labels: ["Programming"] },
+  { name: "Java", slug: "java", labels: ["Java Development", "Java Full Stack"] },
+  { name: "Python", slug: "python", labels: ["Python Development", "Python Full Stack"] },
+  { name: "Database", slug: "database", labels: ["Database"] },
+  { name: "Systems", slug: "systems", labels: ["Systems"] },
+  { name: "DevOps/Cloud", slug: "devops-cloud", labels: ["DevOps", "Cloud and DevOps"] },
+  { name: "Data Analytics", slug: "data-analytics", labels: ["Data Analytics"] },
+  { name: "AI & ML", slug: "ai-ml", labels: ["Artificial Intelligence & Machine Learning", "AI & ML", "Artificial Intelligence", "Machine Learning"] },
+  { name: "Freelancing & Digital Skills", slug: "freelancing-digital-skills", labels: ["Freelancing & Digital Skills"] },
 ] as const;
 
-export type DomainName = (typeof DOMAINS)[number]["name"];
+export type DomainLabel = (typeof DOMAINS)[number]["labels"][number];
+
+export const DOMAIN_LABELS: string[] = DOMAINS.flatMap((d) => [...d.labels]);
+
+export const domainOf = (label: string) => DOMAINS.find((d) => (d.labels as readonly string[]).includes(label))!;

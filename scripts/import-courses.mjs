@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
-const DOMAINS = ["Web Development", "Programming", "Java", "Python", "Database", "Systems", "DevOps/Cloud", "Data Analytics", "AI & ML", "Freelancing & Digital Skills"];
+const DOMAINS = ["Web Development", "MERN Stack", "Programming", "Java Development", "Java Full Stack", "Python Development", "Python Full Stack", "Database", "Systems", "DevOps", "Cloud and DevOps", "Data Analytics", "Artificial Intelligence & Machine Learning", "AI & ML", "Artificial Intelligence", "Machine Learning", "Freelancing & Digital Skills"];
 const STATUSES = ["Fixed", "Optional", "Program Offering"];
 const LISTS = ["outcomes", "curriculum", "tools"];
 

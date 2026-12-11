@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
 import PageHead from "@/components/PageHead";
 import { courses, getCourse } from "@/lib/courses";
+import { DOMAINS, domainOf } from "@/lib/domains";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,7 +16,12 @@ type Props = { searchParams: Promise<{ course?: string }> };
 export default async function ContactPage({ searchParams }: Props) {
   const { course } = await searchParams;
   const selected = typeof course === "string" && getCourse(course) ? course : "";
-  const options = courses.map((c) => ({ slug: c.slug, label: c.code ? `${c.code} – ${c.title}` : c.title }));
+  const groups = DOMAINS.map((domain) => ({
+    label: domain.name,
+    options: courses
+      .filter((c) => domainOf(c.domain) === domain)
+      .map((c) => ({ slug: c.slug, label: c.code ? `${c.code} – ${c.title}` : c.title })),
+  }));
   const hasDirect = site.email || site.phone || site.whatsapp || site.address;
 
   return (
@@ -25,7 +31,7 @@ export default async function ContactPage({ searchParams }: Props) {
       </PageHead>
       <section className="section">
         <div className={hasDirect ? "container detail" : "container narrow"}>
-          <EnquiryForm key={selected} options={options} selected={selected} />
+          <EnquiryForm key={selected} groups={groups} selected={selected} />
           {hasDirect && (
             <aside className="factbox">
               <h2>Contact directly</h2>

@@ -50,7 +50,10 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2>Flagship programs</h2>
+            <div>
+              <h2>Flagship programs</h2>
+              <p>Year-long, job-oriented programs.</p>
+            </div>
             <Link href="/courses">View the catalogue</Link>
           </div>
           <div className="grid grid-4">
@@ -64,6 +67,7 @@ export default function Home() {
       <section className="section section-tint">
         <div className="container">
           <h2>Browse by domain</h2>
+          <p>Industry-focused training in Full Stack Development, AI &amp; ML, DevOps, Data Analytics and Freelancing skills.</p>
           <ul className="domains">
             {DOMAINS.map((domain) => (
               <li key={domain.slug}><Link href={`/domains/${domain.slug}`}>{domain.name}</Link></li>

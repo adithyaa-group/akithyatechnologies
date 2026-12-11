@@ -21,7 +21,7 @@ export default async function CoursesPage({ searchParams }: Props) {
   return (
     <>
       <PageHead title="Courses" crumbs={[{ label: "Courses" }]}>
-        <p>“Fixed”, “Optional” and “Program Offering” are labels from our course catalogue. Ask us what they mean for the course you want.</p>
+        <p>{courses.length} offerings. Program Offering marks a 365-day flagship program, Fixed marks a set course, and Optional marks an AI &amp; ML specialization elective.</p>
       </PageHead>
       <section className="section">
         <div className="container">

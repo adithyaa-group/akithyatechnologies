@@ -1,6 +1,6 @@
 import { z } from "zod";
 import raw from "../../data/courses.json";
-import { DOMAINS, type DomainName } from "./domains";
+import { DOMAIN_LABELS, domainOf, type DomainLabel } from "./domains";
 
 const courseSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -8,7 +8,7 @@ const courseSchema = z.object({
   title: z.string().min(2),
   type: z.enum(["flagship", "short"]),
   durationDays: z.union([z.literal(30), z.literal(45), z.literal(365)]),
-  domain: z.enum(DOMAINS.map((d) => d.name) as [DomainName, ...DomainName[]]),
+  domain: z.enum(DOMAIN_LABELS as [DomainLabel, ...DomainLabel[]]),
   status: z.enum(["Fixed", "Optional", "Program Offering"]),
   published: z.boolean(),
   specialization: z.string().optional(),
@@ -44,8 +44,11 @@ export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);
 
 export const typeLabel = (course: Course) => (course.type === "flagship" ? "365-Day Flagship Program" : "Short Course");
 
+const score = (item: Course, base: Course) =>
+  Number(domainOf(item.domain) === domainOf(base.domain)) * 2 + Number(item.type === base.type);
+
 export const relatedCourses = (course: Course, limit = 3) =>
   courses
     .filter((c) => c.slug !== course.slug)
-    .sort((a, b) => Number(b.domain === course.domain) - Number(a.domain === course.domain))
+    .sort((a, b) => score(b, course) - score(a, course))
     .slice(0, limit);
