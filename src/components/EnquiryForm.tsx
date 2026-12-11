@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
 import { enquirySchema, fieldErrors, type FieldErrors } from "@/lib/enquiry-schema";
+import { sendEnquiry } from "@/lib/web3forms";
 
 type Group = { label: string; options: { slug: string; label: string }[] };
 
@@ -37,7 +38,6 @@ export default function EnquiryForm({ groups, selected }: { groups: Group[]; sel
       course: String(data.get("course") ?? ""),
       message: String(data.get("message") ?? ""),
       consent: data.get("consent") === "on",
-      website: String(data.get("website") ?? ""),
     };
 
     setFailure("");
@@ -46,25 +46,25 @@ export default function EnquiryForm({ groups, selected }: { groups: Group[]; sel
     setErrors({});
     setState("sending");
 
+    const selectedOption = groups.flatMap((group) => group.options).find((option) => option.slug === body.course);
+
     try {
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const result = await response.json();
-      if (response.ok) {
+      const result = await sendEnquiry(parsed.data, selectedOption?.label ?? "General enquiry", data.get("botcheck") === "on");
+      if (result.ok) {
         setState("sent");
         track("form_submit_success", { form_id: "enquiry", course_code: body.course, source_page: "/contact" });
         return;
       }
       setState("idle");
-      if (result.fields) return showErrors(form, result.fields);
-      setFailure(result.error ?? "Something went wrong. Please try again.");
-      track("form_submit_error", { error_category: `http_${response.status}` });
+      setFailure(
+        result.status === 429
+          ? "Too many enquiries from this connection. Please try again later."
+          : "We could not send your enquiry. Please try again later.",
+      );
+      track("form_submit_error", { error_category: `http_${result.status}` });
     } catch {
       setState("idle");
-      setFailure("We could not reach the server. Check your connection and try again.");
+      setFailure("We could not send your enquiry. Check your connection and try again.");
       track("form_submit_error", { error_category: "network" });
     }
   }
@@ -89,7 +89,7 @@ export default function EnquiryForm({ groups, selected }: { groups: Group[]; sel
     errors[name] && <p className="field-error" id={`${name}-error`}>{errors[name]}</p>;
 
   return (
-    <form className="form" onSubmit={onSubmit} onFocus={onStart} noValidate>
+    <form className="form" method="post" onSubmit={onSubmit} onFocus={onStart} noValidate>
       <div className="field">
         <label htmlFor="name">Name</label>
         <input {...field("name")} autoComplete="name" required maxLength={80} />
@@ -123,10 +123,7 @@ export default function EnquiryForm({ groups, selected }: { groups: Group[]; sel
         <textarea {...field("message")} rows={5} required maxLength={2000} />
         {error("message")}
       </div>
-      <div className="hp" aria-hidden="true">
-        <label htmlFor="website">Leave this empty</label>
-        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+      <input type="checkbox" name="botcheck" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="field">
         <label className="check">
           <input {...field("consent")} type="checkbox" required />

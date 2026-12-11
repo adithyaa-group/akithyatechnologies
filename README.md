@@ -16,7 +16,7 @@ npm run dev
 
 3. Open http://localhost:3000.
 
-Enquiries sent locally with no delivery settings are saved to `.data/enquiries.jsonl`.
+The enquiry form sends real emails, including when you run the site locally.
 
 Before deploying, test the production build:
 
@@ -25,35 +25,18 @@ npm run build
 npm start
 ```
 
-In production mode the form shows an error until a delivery channel is set. This is deliberate, so a lead is never silently lost.
-To test the success screen with `npm start`, add `ENQUIRY_SAVE_LOCAL=true` to `.env.local`.
+## 2. Where enquiries arrive
 
-## 2. Set up enquiry delivery
+The form sends from the visitor's browser to [Web3Forms](https://web3forms.com), which emails each enquiry to the address registered for the access key. Check spam the first time.
 
-Render's free web services block SMTP ports, so the site delivers over HTTPS. Choose one or both.
+- The access key is in `src/lib/web3forms.ts`. To change the inbox, create a key for the new address and replace it. Web3Forms keys are designed to be public.
+- No environment variables are needed for the form.
+- Web3Forms accepts browser submissions on its free plan. Server-side calls need a paid plan, so the site has no enquiry API.
+- To restrict spam further, review the options in your Web3Forms dashboard. Check its plan limits for monthly volume.
 
-**Google Sheet (no domain needed)**
+## Deploy on Netlify
 
-1. Create a Google Sheet, then **Extensions > Apps Script**.
-2. Paste `scripts/google-sheets-webhook.gs` and save.
-3. **Deploy > New deployment > Web app**. Execute as *Me*, access *Anyone*.
-4. Put the web app URL in `ENQUIRY_WEBHOOK_URL`. Keep this URL private.
-
-**Email through Resend**
-
-1. Create an API key at resend.com and set `RESEND_API_KEY`.
-2. Set `ENQUIRY_TO_EMAIL` to the inbox that should receive enquiries.
-3. Verify your domain in Resend and set `ENQUIRY_FROM_EMAIL`, for example `Akithya Website <enquiries@yourdomain.com>`.
-   Without a verified domain, Resend only delivers to your own account's email address.
-
-### Where enquiries arrive
-
-| Where the site runs | Where you read responses |
-| --- | --- |
-| Local, nothing configured | `.data/enquiries.jsonl` |
-| Live, Google Sheet set up | A new row in your sheet |
-| Live, Resend set up | The `ENQUIRY_TO_EMAIL` inbox (check spam too) |
-| Live, nothing configured | Nowhere. The visitor sees an error |
+Push to the linked GitHub repository. Netlify detects Next.js and builds with `npm run build`. Redeploy after changing any environment variable.
 
 ## 3. Deploy on Render
 
@@ -103,10 +86,10 @@ For a single change, edit `data/courses.json` directly. The CSV is not updated a
 ## 5. Operations
 
 - **Rollback:** Render dashboard > service > Events > Rollback on an earlier deploy.
-- **Backups:** Git holds the site and course data. Export the enquiry sheet or inbox regularly.
-- **Monitoring:** `/api/health` is the health check. Turn on Render failure notifications, search logs for `Enquiry delivery failed`, and send a test enquiry monthly.
+- **Backups:** Git holds the site and course data. Keep the enquiry emails in a backed-up inbox.
+- **Monitoring:** `/api/health` is the health check. Turn on Render failure notifications, and send a test enquiry monthly, since delivery failures show only in the visitor's browser.
 - **Updates:** run `npm outdated` and `npm audit` monthly.
-- **Spam protection:** honeypot field, per-IP and overall rate limits (held in memory, reset on restart), server validation and origin check.
+- **Spam protection:** hidden `botcheck` field plus Web3Forms' own filtering. Form validation runs in the browser.
 
 ## 6. Confirm before launch
 

@@ -12,14 +12,6 @@ services:
         value: "22"
       - key: SITE_URL
         sync: false
-      - key: ENQUIRY_WEBHOOK_URL
-        sync: false
-      - key: RESEND_API_KEY
-        sync: false
-      - key: ENQUIRY_TO_EMAIL
-        sync: false
-      - key: ENQUIRY_FROM_EMAIL
-        sync: false
       - key: CONTACT_EMAIL
         sync: false
       - key: CONTACT_PHONE

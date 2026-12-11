@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <h2>Why we collect it</h2>
           <p>We use these details only to answer your enquiry and follow up about the training you asked about.</p>
           <h2>Who processes it</h2>
-          <p>Our website host and the email or record-keeping service that delivers enquiries to our team process this data for us.</p>
+          <p>Your enquiry is sent from your browser to Web3Forms, a form delivery service that emails it to our team. Our website host serves this site.</p>
           {site.gaId && (
             <>
               <h2>Analytics</h2>
