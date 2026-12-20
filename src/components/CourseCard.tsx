@@ -2,14 +2,22 @@
 
 import Link from "next/link";
 import { track } from "@/lib/analytics";
+import Photo from "@/components/Photo";
 import type { Course } from "@/lib/courses";
+import { coursePhoto } from "@/lib/photos";
 
-export default function CourseCard({ course, location }: { course: Course; location: string }) {
+export default function CourseCard({ course, location, withPhoto = false }: { course: Course; location: string; withPhoto?: boolean }) {
+  const photo = withPhoto ? coursePhoto(course.slug) : null;
   const cta = (label: string) => () =>
     track("click_course_cta", { course_code: course.code ?? course.slug, page_location: location, CTA_label: label });
 
   return (
     <article className={course.durationDays === 365 ? "card card-flagship" : "card"}>
+      {photo && (
+        <Link href={`/courses/${course.slug}`} className="card-media" tabIndex={-1} aria-hidden="true">
+          <Photo src={photo.src} alt="" />
+        </Link>
+      )}
       <div className="card-top">
         <span className="duration">{course.durationDays} days</span>
         {course.code && <span className="code">{course.code}</span>}

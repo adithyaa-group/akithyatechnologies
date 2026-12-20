@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CourseCard from "@/components/CourseCard";
+import Photo from "@/components/Photo";
 import { catalogueFacts, courses } from "@/lib/courses";
 import { DOMAINS } from "@/lib/domains";
+import { domainPhoto, servicePhoto } from "@/lib/photos";
 import { SERVICES } from "@/lib/services";
 import { site } from "@/lib/site";
 import emblem from "../../public/brand/emblem.png";
@@ -76,9 +78,16 @@ export default function Home() {
             </div>
             <Link href="/services">All services</Link>
           </div>
-          <div className="grid">
-            {SERVICES.map((service) => (
+          <div className="grid grid-3">
+            {SERVICES.map((service) => {
+              const photo = servicePhoto(service.slug);
+              return (
               <article key={service.slug} className="card">
+                {photo && (
+                  <Link href={`/services/${service.slug}`} className="card-media" tabIndex={-1} aria-hidden="true">
+                    <Photo src={photo.src} alt="" />
+                  </Link>
+                )}
                 <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
                 <p>{service.summary}</p>
                 <div className="card-actions">
@@ -86,7 +95,8 @@ export default function Home() {
                   <Link href={`/contact?service=${service.slug}`}>Enquire<span className="sr-only"> about {service.title}</span></Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -102,7 +112,7 @@ export default function Home() {
           </div>
           <div className="grid grid-4">
             {flagship.map((course) => (
-              <CourseCard key={course.slug} course={course} location="home" />
+              <CourseCard key={course.slug} course={course} location="home" withPhoto />
             ))}
           </div>
         </div>
@@ -112,10 +122,18 @@ export default function Home() {
         <div className="container">
           <h2>Browse courses by domain</h2>
           <p>Industry-focused training in Full Stack Development, AI &amp; ML, DevOps, Data Analytics and Freelancing skills.</p>
-          <ul className="domains">
-            {DOMAINS.map((domain) => (
-              <li key={domain.slug}><Link href={`/domains/${domain.slug}`}>{domain.name}</Link></li>
-            ))}
+          <ul className="domain-grid">
+            {DOMAINS.map((domain) => {
+              const photo = domainPhoto(domain.slug);
+              return (
+                <li key={domain.slug}>
+                  <Link href={`/domains/${domain.slug}`} className="domain-tile">
+                    {photo && <span className="tile-media" aria-hidden="true"><Photo src={photo.src} alt="" /></span>}
+                    <span className="tile-label">{domain.name}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
