@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CourseCard from "@/components/CourseCard";
 import CourseView from "@/components/CourseView";
+import JsonLd from "@/components/JsonLd";
 import PageHead from "@/components/PageHead";
 import { courses, getCourse, relatedCourses, typeLabel } from "@/lib/courses";
 import { domainOf } from "@/lib/domains";
@@ -46,6 +47,16 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: course.title,
+          description: course.description ?? `${course.title}: ${course.durationDays}-day ${course.domain} course.`,
+          ...(course.code ? { courseCode: course.code } : {}),
+          provider: { "@type": "Organization", name: site.name, url: site.url },
+        }}
+      />
       <PageHead
         title={course.title}
         crumbs={[{ label: "Courses", href: "/courses" }, { label: domain.name, href: `/domains/${domain.slug}` }, { label: course.title }]}

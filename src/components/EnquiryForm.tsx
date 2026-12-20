@@ -4,20 +4,25 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
 import { enquirySchema, fieldErrors, type FieldErrors } from "@/lib/enquiry-schema";
+import { ENQUIRY_TYPES, typeHasInterest, type EnquiryType } from "@/lib/enquiry-types";
+import { newReferenceId } from "@/lib/reference";
 import { sendEnquiry } from "@/lib/web3forms";
 
-type Group = { label: string; options: { slug: string; label: string }[] };
+type Group = { label: string; options: { value: string; label: string }[] };
+type Props = { groups: Group[]; initialType: EnquiryType; initialInterest: string; source: string };
 
-export default function EnquiryForm({ groups, selected }: { groups: Group[]; selected: string }) {
+export default function EnquiryForm({ groups, initialType, initialInterest, source }: Props) {
+  const [type, setType] = useState<EnquiryType>(initialType);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [failure, setFailure] = useState("");
+  const [reference, setReference] = useState("");
   const started = useRef(false);
 
   function onStart() {
     if (started.current) return;
     started.current = true;
-    track("form_start", { form_id: "enquiry", course_code: selected });
+    track("form_start", { form_id: "enquiry", enquiry_type: initialType });
   }
 
   function showErrors(form: HTMLFormElement, next: FieldErrors) {
@@ -31,28 +36,33 @@ export default function EnquiryForm({ groups, selected }: { groups: Group[]; sel
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    const body = {
+    const interestValue = String(data.get("interest") ?? "");
+    const interestLabel = groups.flatMap((g) => g.options).find((o) => o.value === interestValue)?.label ?? "";
+
+    const parsed = enquirySchema.safeParse({
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
       phone: String(data.get("phone") ?? ""),
-      course: String(data.get("course") ?? ""),
+      type: String(data.get("type") ?? ""),
+      interest: interestLabel,
+      organization: String(data.get("organization") ?? ""),
+      subject: String(data.get("subject") ?? ""),
       message: String(data.get("message") ?? ""),
       consent: data.get("consent") === "on",
-    };
+    });
 
     setFailure("");
-    const parsed = enquirySchema.safeParse(body);
     if (!parsed.success) return showErrors(form, fieldErrors(parsed.error));
     setErrors({});
     setState("sending");
 
-    const selectedOption = groups.flatMap((group) => group.options).find((option) => option.slug === body.course);
-
+    const referenceId = newReferenceId();
     try {
-      const result = await sendEnquiry(parsed.data, selectedOption?.label ?? "General enquiry", data.get("botcheck") === "on");
+      const result = await sendEnquiry(parsed.data, { referenceId, sourcePage: source, botcheck: data.get("botcheck") === "on" });
       if (result.ok) {
+        setReference(referenceId);
         setState("sent");
-        track("form_submit_success", { form_id: "enquiry", course_code: body.course, source_page: "/contact" });
+        track("form_submit_success", { form_id: "enquiry", enquiry_type: parsed.data.type, source_page: source });
         return;
       }
       setState("idle");
@@ -74,7 +84,10 @@ export default function EnquiryForm({ groups, selected }: { groups: Group[]; sel
       <div className="notice notice-success" role="status">
         <h2>Enquiry sent</h2>
         <p>Thank you. Our team will contact you using the details you gave.</p>
-        <Link href="/courses" className="button">Back to courses</Link>
+        <p>
+          Your reference number is <strong className="mono">{reference}</strong>. Please quote it if you contact us about this enquiry.
+        </p>
+        <Link href="/" className="button">Back to home</Link>
       </div>
     );
   }
@@ -88,35 +101,62 @@ export default function EnquiryForm({ groups, selected }: { groups: Group[]; sel
   const error = (name: keyof FieldErrors) =>
     errors[name] && <p className="field-error" id={`${name}-error`}>{errors[name]}</p>;
 
+  const serviceLike = ENQUIRY_TYPES.indexOf(type) < 6;
+
   return (
     <form className="form" method="post" onSubmit={onSubmit} onFocus={onStart} noValidate>
       <div className="field">
-        <label htmlFor="name">Name</label>
-        <input {...field("name")} autoComplete="name" required maxLength={80} />
-        {error("name")}
-      </div>
-      <div className="field">
-        <label htmlFor="email">Email</label>
-        <input {...field("email")} type="email" autoComplete="email" required maxLength={120} />
-        {error("email")}
-      </div>
-      <div className="field">
-        <label htmlFor="phone">Phone <span>(optional)</span></label>
-        <input {...field("phone")} type="tel" autoComplete="tel" maxLength={20} />
-        {error("phone")}
-      </div>
-      <div className="field">
-        <label htmlFor="course">Course of interest</label>
-        <select {...field("course")} defaultValue={selected}>
-          <option value="">General enquiry</option>
-          {groups.map((group) => (
-            <optgroup key={group.label} label={group.label}>
-              {group.options.map((option) => (
-                <option key={option.slug} value={option.slug}>{option.label}</option>
-              ))}
-            </optgroup>
+        <label htmlFor="type">What is your enquiry about?</label>
+        <select {...field("type")} value={type} onChange={(e) => setType(e.target.value as EnquiryType)}>
+          {ENQUIRY_TYPES.map((t) => (
+            <option key={t} value={t}>{t}</option>
           ))}
         </select>
+        {error("type")}
+      </div>
+      <div className="form-row">
+        <div className="field">
+          <label htmlFor="name">Full name</label>
+          <input {...field("name")} autoComplete="name" required maxLength={80} />
+          {error("name")}
+        </div>
+        <div className="field">
+          <label htmlFor="email">Email</label>
+          <input {...field("email")} type="email" autoComplete="email" required maxLength={120} />
+          {error("email")}
+        </div>
+      </div>
+      <div className="form-row">
+        <div className="field">
+          <label htmlFor="phone">Phone</label>
+          <input {...field("phone")} type="tel" autoComplete="tel" required maxLength={20} />
+          {error("phone")}
+        </div>
+        <div className="field">
+          <label htmlFor="organization">Organisation or college <span>(optional)</span></label>
+          <input {...field("organization")} autoComplete="organization" maxLength={120} />
+          {error("organization")}
+        </div>
+      </div>
+      {typeHasInterest(type) && (
+        <div className="field">
+          <label htmlFor="interest">{serviceLike ? "Service you are interested in" : "Course or service you are interested in"} <span>(optional)</span></label>
+          <select {...field("interest")} defaultValue={initialInterest}>
+            <option value="">Not sure yet</option>
+            {groups.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.options.map((option) => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+      )}
+      <div className="field">
+        <label htmlFor="subject">Subject <span>(optional)</span></label>
+        <input {...field("subject")} maxLength={120} />
+        {error("subject")}
       </div>
       <div className="field">
         <label htmlFor="message">Message</label>

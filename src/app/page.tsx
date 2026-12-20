@@ -4,16 +4,18 @@ import Link from "next/link";
 import CourseCard from "@/components/CourseCard";
 import { catalogueFacts, courses } from "@/lib/courses";
 import { DOMAINS } from "@/lib/domains";
+import { SERVICES } from "@/lib/services";
 import { site } from "@/lib/site";
 import emblem from "../../public/brand/emblem.png";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const steps = [
-  { title: "Explore", text: "Search the catalogue by course name, domain or duration." },
-  { title: "Compare", text: "Check each course's duration, domain and catalogue status." },
-  { title: "Enquire", text: "Send us the course you are interested in, along with your questions." },
-  { title: "Follow up", text: "Our team contacts you with the details you asked about." },
+  { title: "Discover", text: "Browse our services and courses to see what fits." },
+  { title: "Enquire", text: "Send one enquiry. Starting from a service or course page fills in the context for you." },
+  { title: "Review", text: "Our team reads every enquiry and routes it to the right person." },
+  { title: "Discuss", text: "We reply to talk through scope, content or next steps." },
+  { title: "Follow up", text: "We keep in touch until you have what you need." },
 ];
 
 export default function Home() {
@@ -25,13 +27,13 @@ export default function Home() {
         <div className="container hero-grid">
           <div>
             <p className="hero-brandline">{site.brandLine}</p>
-            <h1>Build Skills. Shape Your Future.</h1>
+            <h1>Build Software. Build Skills.</h1>
             <p className="hero-lead">
-              Explore structured technical learning across Full Stack Development, AI &amp; ML, DevOps, Data Analytics, and digital freelancing skills.
+              We build websites, web applications and custom software for clients, and train learners through structured courses, placement preparation and project mentorship.
             </p>
             <div className="actions">
-              <Link href="/courses" className="button">Explore Courses</Link>
-              <Link href="/contact" className="button button-ghost">Talk to Akithya</Link>
+              <Link href="/services" className="button">Explore Services</Link>
+              <Link href="/courses" className="button button-ghost">Explore Courses</Link>
             </div>
           </div>
           <Image src={emblem} alt="" className="hero-emblem" sizes="(max-width: 960px) 260px, 440px" priority />
@@ -40,11 +42,53 @@ export default function Home() {
 
       <section className="stats">
         <dl className="container">
-          <div><dt>Total offerings</dt><dd>{catalogueFacts.total}</dd></div>
+          <div><dt>Technology services</dt><dd>{SERVICES.length}</dd></div>
+          <div><dt>Course offerings</dt><dd>{catalogueFacts.total}</dd></div>
           <div><dt>365-day flagship programs</dt><dd>{catalogueFacts.flagship}</dd></div>
-          <div><dt>30-day short courses</dt><dd>{catalogueFacts.thirtyDay}</dd></div>
-          <div><dt>45-day short courses</dt><dd>{catalogueFacts.fortyFiveDay}</dd></div>
+          <div><dt>Course domains</dt><dd>{DOMAINS.length}</dd></div>
         </dl>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <h2>Two divisions, one team</h2>
+          <div className="grid grid-2">
+            <article className="card card-feature">
+              <h3>Technology and Digital Solutions</h3>
+              <p>Websites, web applications, custom software and technical project development for businesses, institutions and individuals.</p>
+              <div className="card-actions"><Link href="/services">See services</Link><Link href="/contact?type=Website%20Development">Enquire</Link></div>
+            </article>
+            <article className="card card-feature">
+              <h3>Education and Career Development</h3>
+              <p>Programming courses, CRT and placement preparation, and mini and major project mentorship.</p>
+              <div className="card-actions"><Link href="/education">See programs</Link><Link href="/courses">Browse courses</Link></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tint">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2>Services</h2>
+              <p>What we build for clients.</p>
+            </div>
+            <Link href="/services">All services</Link>
+          </div>
+          <div className="grid">
+            {SERVICES.map((service) => (
+              <article key={service.slug} className="card">
+                <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
+                <p>{service.summary}</p>
+                <div className="card-actions">
+                  <Link href={`/services/${service.slug}`}>Learn more<span className="sr-only"> about {service.title}</span></Link>
+                  <Link href={`/contact?service=${service.slug}`}>Enquire<span className="sr-only"> about {service.title}</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="section">
@@ -66,7 +110,7 @@ export default function Home() {
 
       <section className="section section-tint">
         <div className="container">
-          <h2>Browse by domain</h2>
+          <h2>Browse courses by domain</h2>
           <p>Industry-focused training in Full Stack Development, AI &amp; ML, DevOps, Data Analytics and Freelancing skills.</p>
           <ul className="domains">
             {DOMAINS.map((domain) => (
@@ -78,8 +122,8 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <h2>How to choose your course</h2>
-          <ol className="steps">
+          <h2>How it works</h2>
+          <ol className="steps steps-5">
             {steps.map((step) => (
               <li key={step.title}>
                 <h3>{step.title}</h3>
@@ -92,8 +136,8 @@ export default function Home() {
 
       <section className="cta">
         <div className="container">
-          <h2>Not sure where to start?</h2>
-          <p>Tell us your background and what you want to learn.</p>
+          <h2>Have an idea or a goal?</h2>
+          <p>Tell us what you are looking for. We will reply with an honest view of what is possible.</p>
           <Link href="/contact" className="button">Enquire Now</Link>
         </div>
       </section>

@@ -1,6 +1,25 @@
-# Akithya Technologies website
+# Akithya Technologies website (upgraded)
 
-Next.js (App Router) + TypeScript. Public marketing site, course catalogue and enquiry form.
+Next.js (App Router) + TypeScript. One site combining the Akithya Technologies course catalogue with the Akithya Solutions services: technology services, Education and Career Development, projects, FAQs, the course catalogue and a context-aware enquiry form. No login and no database: all content lives in the code and every enquiry is emailed through Web3Forms.
+
+## What is on the site
+
+| Section | Where |
+|---|---|
+| Home (two divisions, services, flagship programs, domains, how it works) | `src/app/page.tsx` |
+| 6 services and a page for each | `src/lib/services.ts`, `src/app/services/` |
+| Education and Career Development (5 areas) | `src/lib/education.ts`, `src/app/education/page.tsx` |
+| 57-course catalogue, search, filters, domain pages, course pages | `data/courses.json`, `src/app/courses/`, `src/app/domains/` |
+| Projects (empty until you add some) | `src/lib/projects.ts` |
+| FAQs (also published as structured data) | `src/lib/faqs.ts` |
+| 12 enquiry types, context-aware form, reference number | `src/components/EnquiryForm.tsx`, `src/lib/enquiry-types.ts`, `src/app/contact/page.tsx` |
+| Web3Forms access key | `src/lib/web3forms.ts` |
+| Logos | `public/brand/emblem.png`, `wordmark.png` |
+| Colours and fonts | top of `src/app/globals.css` |
+
+Enquiry forms fill themselves in from where the visitor came from: a service page selects that service, a course page selects Programming and Technical Training plus the course, and Education buttons select the matching type. Each enquiry gets a reference number (like `AKT-2612-K7M4P`) shown on screen and included in your email. Nothing is stored on the website, so your Web3Forms inbox is the record.
+
+Optional settings (environment variables, see `render.yaml`): `SITE_URL`, `CONTACT_EMAIL`, `CONTACT_PHONE`, `CONTACT_WHATSAPP`, `CONTACT_ADDRESS`, `ANNOUNCEMENT`, `SOCIAL_LINKEDIN` and similar, `GA_MEASUREMENT_ID`, `LEGAL_APPROVED`.
 
 ## 1. Run locally in VS Code
 

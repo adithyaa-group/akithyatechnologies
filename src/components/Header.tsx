@@ -4,35 +4,58 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DOMAINS } from "@/lib/domains";
+import { SERVICES } from "@/lib/services";
 import Logo from "./Logo";
 
+type Menu = "services" | "courses" | null;
+
 const links = [
+  { href: "/education", label: "Education" },
+  { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/faqs", label: "FAQs" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [menu, setMenu] = useState(false);
+  const [menu, setMenu] = useState<Menu>(null);
 
   useEffect(() => {
     setOpen(false);
-    setMenu(false);
+    setMenu(null);
   }, [pathname]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setOpen(false);
-      setMenu(false);
+      setMenu(null);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  const current = (href: string) => (pathname === href ? "page" : undefined);
+  const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
+
+  const dropdown = (id: Exclude<Menu, null>, label: string, allHref: string, allLabel: string, items: { href: string; label: string }[]) => (
+    <div
+      className="dropdown"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMenu((m) => (m === id ? null : m));
+      }}
+    >
+      <button type="button" aria-expanded={menu === id} aria-controls={`${id}-menu`} onClick={() => setMenu(menu === id ? null : id)}>
+        {label} <span aria-hidden="true">▾</span>
+      </button>
+      <div id={`${id}-menu`} className="dropdown-panel" hidden={menu !== id}>
+        <Link href={allHref} className="dropdown-all" onClick={() => setMenu(null)}>{allLabel}</Link>
+        {items.map((item) => (
+          <Link key={item.href} href={item.href} onClick={() => setMenu(null)}>{item.label}</Link>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <header className="header">
@@ -44,29 +67,12 @@ export default function Header() {
           {open ? "Close" : "Menu"}
         </button>
         <nav id="primary-nav" className={open ? "nav is-open" : "nav"} aria-label="Primary">
-          <Link href="/" aria-current={current("/")}>Home</Link>
-          <div
-            className="dropdown"
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
-            }}
-          >
-            <button type="button" aria-expanded={menu} aria-controls="course-menu" onClick={() => setMenu(!menu)}>
-              Courses <span aria-hidden="true">▾</span>
-            </button>
-            <div id="course-menu" className="dropdown-panel" hidden={!menu}>
-              <Link href="/courses" className="dropdown-all" onClick={() => setMenu(false)}>All courses</Link>
-              {DOMAINS.map((domain) => (
-                <Link key={domain.slug} href={`/domains/${domain.slug}`} onClick={() => setMenu(false)}>
-                  {domain.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={current(link.href)}>
-              {link.label}
-            </Link>
+          <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</Link>
+          {dropdown("services", "Services", "/services", "All services", SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.title })))}
+          <Link href="/education" aria-current={current("/education")}>Education</Link>
+          {dropdown("courses", "Courses", "/courses", "All courses", DOMAINS.map((d) => ({ href: `/domains/${d.slug}`, label: d.name })))}
+          {links.slice(1).map((link) => (
+            <Link key={link.href} href={link.href} aria-current={current(link.href)}>{link.label}</Link>
           ))}
           <Link href="/contact" className="button button-small">Enquire Now</Link>
         </nav>
