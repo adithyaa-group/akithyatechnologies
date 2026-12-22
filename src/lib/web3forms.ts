@@ -4,7 +4,7 @@ const ENDPOINT = "https://api.web3forms.com/submit";
 // Web3Forms access keys are public by design. Replace this key to change which inbox receives enquiries.
 const ACCESS_KEY = "f415c49e-b7f4-49e3-afda-da1d3469af25";
 
-type Context = { referenceId: string; sourcePage: string; botcheck: boolean };
+type Context = { referenceId: string; sourcePage: string; botcheck: boolean; formName?: string };
 
 async function post(enquiry: Enquiry, context: Context) {
   const response = await fetch(ENDPOINT, {
@@ -12,7 +12,11 @@ async function post(enquiry: Enquiry, context: Context) {
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       access_key: ACCESS_KEY,
-      subject: `New enquiry [${context.referenceId}]: ${enquiry.type}${enquiry.interest ? ` - ${enquiry.interest}` : ""}`,
+      subject: context.formName
+        ? `New service enquiry [${context.referenceId}]: ${enquiry.interest || enquiry.type}`
+        : `New enquiry [${context.referenceId}]: ${enquiry.type}${enquiry.interest ? ` - ${enquiry.interest}` : ""}`,
+      form_name: context.formName ?? "General enquiry form",
+      service: enquiry.interest || "Not specified",
       from_name: "Akithya Technologies Website",
       reference_id: context.referenceId,
       name: enquiry.name,

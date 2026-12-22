@@ -42,6 +42,6 @@ const pick = (map: Record<string, Photo>, key: string, width?: number) => {
   return photo ? { src: url(photo.id, width), alt: photo.alt } : null;
 };
 
-export const servicePhoto = (slug: string) => pick(SERVICE_PHOTOS, slug);
+export const servicePhoto = (slug: string, width?: number) => pick(SERVICE_PHOTOS, slug, width);
 export const coursePhoto = (slug: string) => pick(COURSE_PHOTOS, slug);
 export const domainPhoto = (slug: string) => pick(DOMAIN_PHOTOS, slug, 600);

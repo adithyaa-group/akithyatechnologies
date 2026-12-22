@@ -90,9 +90,11 @@ export default function Home() {
                 )}
                 <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
                 <p>{service.summary}</p>
+                <ul className="ticks ticks-small">
+                  {service.features.slice(0, 3).map((f) => <li key={f}>{f}</li>)}
+                </ul>
                 <div className="card-actions">
-                  <Link href={`/services/${service.slug}`}>Learn more<span className="sr-only"> about {service.title}</span></Link>
-                  <Link href={`/contact?service=${service.slug}`}>Enquire<span className="sr-only"> about {service.title}</span></Link>
+                  <Link href={`/services/${service.slug}`}>Know More<span className="sr-only"> about {service.title}</span></Link>
                 </div>
               </article>
               );

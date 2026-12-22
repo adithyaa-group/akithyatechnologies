@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import PageHead from "@/components/PageHead";
+import Photo from "@/components/Photo";
+import ServiceEnquiryForm from "@/components/ServiceEnquiryForm";
+import { servicePhoto } from "@/lib/photos";
 import { SERVICES, getService } from "@/lib/services";
 import { site } from "@/lib/site";
 
@@ -25,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const service = getService((await params).slug);
   if (!service) notFound();
+  const photo = servicePhoto(service.slug, 1200);
   const others = SERVICES.filter((s) => s.slug !== service.slug);
 
   return (
@@ -40,21 +44,34 @@ export default async function ServicePage({ params }: Props) {
       />
       <PageHead title={service.title} crumbs={[{ label: "Services", href: "/services" }, { label: service.title }]}>
         <p>{service.summary}</p>
+        <p className="head-action"><a href="#enquire" className="button">Enquire Now</a></p>
       </PageHead>
       <section className="section">
         <div className="container detail">
           <div className="course-body">
-            <h2>Overview</h2>
-            <p>{service.description}</p>
+            {photo && (
+              <div className="detail-media">
+                <Photo src={photo.src} alt={photo.alt} />
+              </div>
+            )}
+            <h2>About this service</h2>
+            {service.details.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <h2>What is included</h2>
             <ul className="ticks">{service.features.map((f) => <li key={f}>{f}</li>)}</ul>
+            <h2>Who it is for</h2>
+            <ul className="ticks">{service.audience.map((a) => <li key={a}>{a}</li>)}</ul>
             <h2>How we work</h2>
-            <p>We agree the scope with you before we start, say clearly what is and is not included, and reply to every enquiry.</p>
+            <ol className="steps steps-4">
+              <li><h3>Discuss</h3><p>You tell us what you need.</p></li>
+              <li><h3>Agree scope</h3><p>We confirm what is and is not included.</p></li>
+              <li><h3>Build</h3><p>We deliver in stages and share progress.</p></li>
+              <li><h3>Hand over</h3><p>We deploy and explain how to use it.</p></li>
+            </ol>
           </div>
-          <aside className="factbox">
-            <h2>Start a conversation</h2>
-            <p>Tell us what you need and we will reply with an honest view of what is possible.</p>
-            <Link href={`/contact?service=${service.slug}`} className="button">Enquire about this service</Link>
+          <aside className="factbox enquire-box" id="enquire">
+            <h2>Enquire Now</h2>
+            <p>Tell us what you need for {service.title}. We reply to every enquiry.</p>
+            <ServiceEnquiryForm title={service.title} slug={service.slug} />
           </aside>
         </div>
       </section>
