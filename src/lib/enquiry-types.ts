@@ -9,6 +9,7 @@ export const ENQUIRY_TYPES = [
   "Programming and Technical Training",
   "Mini Project Mentorship",
   "Major Project Mentorship",
+  "Career Readiness",
   "Institutional Collaboration",
   "General Enquiry",
 ] as const;

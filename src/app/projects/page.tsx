@@ -1,41 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import ProjectGrid from "@/components/ProjectGrid";
 import { PROJECTS } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Projects built and mentored by Akithya Technologies.",
+  description: "100 mini and major project topics across CSE, AI and ML, AI and DS, Data Science, IT, Cyber Security, IoT and Cloud Computing, mentored by Akithya Technologies.",
   alternates: { canonical: "/projects" },
-  robots: PROJECTS.length ? undefined : { index: false, follow: true },
 };
 
 export default function ProjectsPage() {
   return (
     <>
       <PageHead title="Projects" crumbs={[{ label: "Projects" }]}>
-        <p>Work built and mentored by our team.</p>
+        <p>{PROJECTS.length} mini and major project topics across CSE and its specializations. These are topics we mentor, built with technologies widely used in industry.</p>
       </PageHead>
       <section className="section">
         <div className="container">
-          {PROJECTS.length ? (
-            <div className="grid">
-              {PROJECTS.map((project) => (
-                <article key={project.slug} className="card">
-                  <div className="card-top"><span className="duration">{project.category}</span></div>
-                  <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
-                  <p>{project.description.length > 150 ? `${project.description.slice(0, 150)}…` : project.description}</p>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="empty">
-              <h2>Our project showcase is on the way</h2>
-              <p>Meanwhile, tell us about the project you have in mind.</p>
-              <Link href="/contact?service=technical-project-development" className="button">Enquire about a project</Link>
-              <Link href="/services" className="button button-outline">See our services</Link>
-            </div>
-          )}
+          <ProjectGrid projects={PROJECTS} showLevel />
+          <div className="empty" style={{ marginTop: "2.5rem" }}>
+            <h2>Want guidance on a project?</h2>
+            <p>Choose a topic or bring your own idea. We will tell you what is realistic.</p>
+            <Link href="/education/mini-project-mentorship" className="button">Mini project mentorship</Link>
+            <Link href="/education/major-project-mentorship" className="button button-outline">Major project mentorship</Link>
+          </div>
         </div>
       </section>
     </>

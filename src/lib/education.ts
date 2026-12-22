@@ -1,50 +1,110 @@
 import type { EnquiryType } from "./enquiry-types";
 
+export type AreaSlug = "crt-placement-preparation" | "technical-training" | "mini-project-mentorship" | "major-project-mentorship" | "career-readiness";
+
 export type EducationArea = {
-  id: string;
+  slug: AreaSlug;
   title: string;
   type: EnquiryType;
   text: string;
+  intro: string[];
   points: string[];
-  link?: { href: string; label: string };
 };
 
 export const EDUCATION_AREAS: EducationArea[] = [
   {
-    id: "crt",
+    slug: "crt-placement-preparation",
     title: "CRT and Placement Preparation",
     type: "CRT and Placement Preparation",
-    text: "Campus recruitment training that builds the skills hiring processes test: programming and problem solving, aptitude, communication and interview readiness.",
-    points: ["Programming and problem-solving practice", "Aptitude and reasoning", "Communication and interview preparation"],
+    text: "Campus recruitment training that builds what hiring processes test: Java and Python programming, aptitude, communication and interview readiness.",
+    intro: [
+      "Campus Recruitment Training (CRT) prepares students for the written tests, technical rounds and interviews used in campus and entry-level hiring. We combine short, focused 30-day courses with Java and Python training, and add communication and aptitude training so candidates are ready for every round.",
+      "Below are the short technical courses, the Java and Python programs, and our communication and aptitude training. Use the form to tell us your college, batch size or goals and we will reply with the right combination.",
+    ],
+    points: ["30-day focused technical courses", "Java and Python programs", "Communication and aptitude training"],
   },
   {
-    id: "training",
+    slug: "technical-training",
     title: "Technical Training",
     type: "Programming and Technical Training",
     text: "Structured courses from beginner to advanced across web development, Java, Python, databases, DevOps and cloud, data analytics and AI and machine learning.",
-    points: ["365-day flagship programs and 30 and 45-day short courses", "Curriculum, tools and outcomes on every course page", "Search and filter the full catalogue"],
-    link: { href: "/courses", label: "Browse the catalogue" },
+    intro: [
+      "Our technical training covers the full course catalogue: 365-day flagship programs for job-ready depth, and 30 and 45-day short courses for a specific skill. Every course has its own page with curriculum, tools and outcomes.",
+      "Communication and aptitude training is offered alongside the technical courses. Choose a course below, or use the form to ask us which path suits you.",
+    ],
+    points: ["Full course catalogue", "365-day flagship and short courses", "Communication and aptitude training"],
   },
   {
-    id: "mini-project",
+    slug: "mini-project-mentorship",
     title: "Mini Project Mentorship",
     type: "Mini Project Mentorship",
-    text: "Guidance for smaller academic and learning projects: choosing a topic, planning, building and documenting.",
-    points: ["Topic selection and planning", "Build guidance", "Documentation support"],
+    text: "Guided mini projects across CSE and its specializations, from choosing a topic to building and documenting it.",
+    intro: [
+      "A mini project is a smaller academic project that shows you can plan, build and explain a working application. We mentor you through choosing a topic, planning, building, testing and documenting it.",
+      "The 50 topics below cover CSE, AI and ML, AI and DS, Data Science, IT, Cyber Security, IoT and Cloud Computing. They use technologies widely used in industry. You can pick one or bring your own idea.",
+    ],
+    points: ["50 project topics", "CSE and its specializations", "Planning, build and documentation guidance"],
   },
   {
-    id: "major-project",
+    slug: "major-project-mentorship",
     title: "Major Project Mentorship",
     type: "Major Project Mentorship",
-    text: "Guidance for final-year and larger projects, from architecture and implementation through to testing, documentation and presentation.",
-    points: ["Architecture and design review", "Implementation guidance", "Testing, documentation and presentation"],
+    text: "Guided final-year projects across CSE and its specializations, from architecture to testing, documentation and presentation.",
+    intro: [
+      "A major project is a larger, final-year project that goes deeper in design, implementation and evaluation. We mentor you through architecture, implementation, testing, documentation and presentation.",
+      "The 50 topics below cover CSE, AI and ML, AI and DS, Data Science, IT, Cyber Security, IoT and Cloud Computing. They use technologies widely used in industry. You can pick one or bring your own idea.",
+    ],
+    points: ["50 project topics", "Architecture and design review", "Testing, documentation and presentation"],
   },
   {
-    id: "career-readiness",
+    slug: "career-readiness",
     title: "Career Readiness",
-    type: "General Enquiry",
-    text: "Support for presenting yourself professionally: building a portfolio, shaping your profile and understanding how to approach freelancing and your first role.",
-    points: ["Portfolio guidance", "Profile and project presentation", "Freelancing and digital skills"],
-    link: { href: "/services/portfolio-development", label: "See portfolio development" },
+    type: "Career Readiness",
+    text: "Freelancing and digital skills courses, plus resume building, portfolio development and interview training.",
+    intro: [
+      "Career readiness is about presenting yourself well and having a way to earn from your skills. We offer freelancing and digital skills courses, and support with your resume, your portfolio and interview practice.",
+      "Pick from the courses and programs below, or use the form to tell us where you are in your career.",
+    ],
+    points: ["Freelancing and digital skills courses", "Resume and portfolio", "Interview training"],
+  },
+];
+
+export const getArea = (slug: string) => EDUCATION_AREAS.find((a) => a.slug === slug);
+
+export type Extra = { slug: string; title: string; text: string; topics: string[] };
+
+export const COMMUNICATION_APTITUDE: Extra[] = [
+  {
+    slug: "communication-skills-training",
+    title: "Communication Skills Training",
+    text: "Spoken and written communication for interviews and the workplace.",
+    topics: ["Spoken English practice", "Group discussion and presentations", "Professional emails and writing"],
+  },
+  {
+    slug: "aptitude-training",
+    title: "Aptitude Training",
+    text: "Quantitative, logical and verbal aptitude for placement tests.",
+    topics: ["Quantitative aptitude", "Logical reasoning", "Verbal ability and timed practice tests"],
+  },
+];
+
+export const CAREER_EXTRAS: Extra[] = [
+  {
+    slug: "resume-building",
+    title: "Resume Building",
+    text: "A clear, honest resume that shows your skills and projects well.",
+    topics: ["Structure and content", "Describing projects and skills", "Tailoring a resume to a role"],
+  },
+  {
+    slug: "portfolio-development",
+    title: "Portfolio Development",
+    text: "A portfolio website that presents your projects and contact details.",
+    topics: ["Choosing what to show", "Project write-ups", "Publishing your site"],
+  },
+  {
+    slug: "interview-training",
+    title: "Interview Training",
+    text: "Practice for technical and HR interviews with feedback.",
+    topics: ["Technical interview practice", "HR and behavioural questions", "Feedback and improvement"],
   },
 ];

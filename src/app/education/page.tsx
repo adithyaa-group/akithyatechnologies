@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import Photo from "@/components/Photo";
 import { EDUCATION_AREAS } from "@/lib/education";
+import { areaPhoto } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Education and Career Development",
@@ -17,20 +19,27 @@ export default function EducationPage() {
       </PageHead>
       <section className="section">
         <div className="container">
-          <div className="grid grid-2">
-            {EDUCATION_AREAS.map((area) => (
-              <article key={area.id} id={area.id} className="card">
-                <h3>{area.title}</h3>
-                <p>{area.text}</p>
-                <ul className="ticks">{area.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                <div className="card-actions">
-                  <Link href={`/contact?type=${encodeURIComponent(area.type)}&source=${encodeURIComponent(`/education#${area.id}`)}`}>
-                    Enquire<span className="sr-only"> about {area.title}</span>
-                  </Link>
-                  {area.link && <Link href={area.link.href}>{area.link.label}</Link>}
-                </div>
-              </article>
-            ))}
+          <div className="grid grid-3">
+            {EDUCATION_AREAS.map((area) => {
+              const photo = areaPhoto(area.slug);
+              return (
+                <article key={area.slug} className="card">
+                  {photo && (
+                    <Link href={`/education/${area.slug}`} className="card-media" tabIndex={-1} aria-hidden="true">
+                      <Photo src={photo.src} alt="" />
+                    </Link>
+                  )}
+                  <h3><Link href={`/education/${area.slug}`}>{area.title}</Link></h3>
+                  <p>{area.text}</p>
+                  <ul className="ticks ticks-small">{area.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                  <div className="card-actions">
+                    <Link href={`/education/${area.slug}`} className="button button-small">
+                      Browse the catalogue<span className="sr-only"> for {area.title}</span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

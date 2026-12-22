@@ -8,9 +8,19 @@ import type { EnquiryType } from "@/lib/enquiry-types";
 import { newReferenceId } from "@/lib/reference";
 import { sendEnquiry } from "@/lib/web3forms";
 
-type Props = { title: string; slug: string };
+type Option = { group: string; items: string[] };
+type Props = {
+  title: string;
+  slug: string;
+  kind?: "Service" | "Education";
+  type?: EnquiryType;
+  basePath?: string;
+  options?: Option[];
+  optionLabel?: string;
+};
 
-export default function ServiceEnquiryForm({ title, slug }: Props) {
+export default function ServiceEnquiryForm({ title, slug, kind = "Service", type, basePath, options, optionLabel }: Props) {
+  const path = `${basePath ?? (kind === "Service" ? "/services" : "/education")}/${slug}`;
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [failure, setFailure] = useState("");
@@ -27,14 +37,16 @@ export default function ServiceEnquiryForm({ title, slug }: Props) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    const item = String(data.get("item") ?? "");
+    const interest = item ? `${title} - ${item}` : title;
     const parsed = enquirySchema.safeParse({
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
       phone: String(data.get("phone") ?? ""),
-      type: title as EnquiryType,
-      interest: title,
+      type: type ?? (title as EnquiryType),
+      interest,
       organization: String(data.get("organization") ?? ""),
-      subject: `Service enquiry: ${title}`,
+      subject: `${kind} enquiry: ${title}`,
       message: String(data.get("message") ?? ""),
       consent: data.get("consent") === "on",
     });
@@ -55,14 +67,16 @@ export default function ServiceEnquiryForm({ title, slug }: Props) {
     try {
       const result = await sendEnquiry(parsed.data, {
         referenceId,
-        sourcePage: `/services/${slug}`,
+        sourcePage: path,
         botcheck: data.get("botcheck") === "on",
-        formName: `Service page enquiry: ${title}`,
+        formName: `${kind} page enquiry: ${title}`,
+        kind,
+        item,
       });
       if (result.ok) {
         setReference(referenceId);
         setState("sent");
-        track("form_submit_success", { form_id: "service_enquiry", enquiry_type: title, source_page: `/services/${slug}` });
+        track("form_submit_success", { form_id: "service_enquiry", enquiry_type: title, source_page: path });
         return;
       }
       setState("idle");
@@ -103,9 +117,22 @@ export default function ServiceEnquiryForm({ title, slug }: Props) {
   return (
     <form className="form" method="post" onSubmit={onSubmit} onFocus={onStart} noValidate>
       <div className="field">
-        <label htmlFor="svc-service">Service</label>
+        <label htmlFor="svc-service">{kind === "Service" ? "Service" : "Program"}</label>
         <input id="svc-service" value={title} readOnly />
       </div>
+      {options && options.length > 0 && (
+        <div className="field">
+          <label htmlFor="svc-item">{optionLabel ?? "Interested in"} <span>(optional)</span></label>
+          <select id="svc-item" name="item" defaultValue="">
+            <option value="">Not sure yet</option>
+            {options.map((group) => (
+              <optgroup key={group.group} label={group.group}>
+                {group.items.map((entry) => <option key={entry} value={entry}>{entry}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+      )}
       <div className="field">
         <label htmlFor="svc-name">Full name</label>
         <input {...field("name")} id="svc-name" autoComplete="name" required maxLength={80} />

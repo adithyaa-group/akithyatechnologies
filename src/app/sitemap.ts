@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { courses } from "@/lib/courses";
 import { DOMAINS, domainOf } from "@/lib/domains";
 import { SERVICES } from "@/lib/services";
-import { PROJECTS } from "@/lib/projects";
+import { EDUCATION_AREAS } from "@/lib/education";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,14 +11,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/education",
     "/courses",
-    ...(PROJECTS.length ? ["/projects"] : []),
+    "/projects",
     "/about",
     "/faqs",
     "/contact",
     "/privacy",
     "/terms",
     ...SERVICES.map((s) => `/services/${s.slug}`),
-    ...PROJECTS.map((p) => `/projects/${p.slug}`),
+    ...EDUCATION_AREAS.map((a) => `/education/${a.slug}`),
     ...courses.map((c) => `/courses/${c.slug}`),
     ...DOMAINS.filter((d) => courses.some((c) => domainOf(c.domain) === d)).map((d) => `/domains/${d.slug}`),
   ];
