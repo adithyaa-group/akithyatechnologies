@@ -12,15 +12,17 @@ type Option = { group: string; items: string[] };
 type Props = {
   title: string;
   slug: string;
-  kind?: "Service" | "Education";
+  kind?: "Service" | "Education" | "Projects";
   type?: EnquiryType;
+  typeOptions?: EnquiryType[];
+  path?: string;
   basePath?: string;
   options?: Option[];
   optionLabel?: string;
 };
 
-export default function ServiceEnquiryForm({ title, slug, kind = "Service", type, basePath, options, optionLabel }: Props) {
-  const path = `${basePath ?? (kind === "Service" ? "/services" : "/education")}/${slug}`;
+export default function ServiceEnquiryForm({ title, slug, kind = "Service", type, typeOptions, path: fixedPath, basePath, options, optionLabel }: Props) {
+  const path = fixedPath ?? `${basePath ?? (kind === "Service" ? "/services" : "/education")}/${slug}`;
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [failure, setFailure] = useState("");
@@ -43,7 +45,7 @@ export default function ServiceEnquiryForm({ title, slug, kind = "Service", type
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
       phone: String(data.get("phone") ?? ""),
-      type: type ?? (title as EnquiryType),
+      type: typeOptions ? (String(data.get("ptype") ?? "") as EnquiryType) : type ?? (title as EnquiryType),
       interest,
       organization: String(data.get("organization") ?? ""),
       subject: `${kind} enquiry: ${title}`,
@@ -117,9 +119,17 @@ export default function ServiceEnquiryForm({ title, slug, kind = "Service", type
   return (
     <form className="form" method="post" onSubmit={onSubmit} onFocus={onStart} noValidate>
       <div className="field">
-        <label htmlFor="svc-service">{kind === "Service" ? "Service" : "Program"}</label>
+        <label htmlFor="svc-service">{kind === "Service" ? "Service" : kind === "Projects" ? "Enquiry about" : "Program"}</label>
         <input id="svc-service" value={title} readOnly />
       </div>
+      {typeOptions && (
+        <div className="field">
+          <label htmlFor="svc-ptype">Project type</label>
+          <select id="svc-ptype" name="ptype" defaultValue={typeOptions[0]}>
+            {typeOptions.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
+        </div>
+      )}
       {options && options.length > 0 && (
         <div className="field">
           <label htmlFor="svc-item">{optionLabel ?? "Interested in"} <span>(optional)</span></label>

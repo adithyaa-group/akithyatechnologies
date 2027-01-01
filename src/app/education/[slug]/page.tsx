@@ -62,10 +62,10 @@ export default async function EducationAreaPage({ params }: Props) {
     content = (
       <>
         <h2>Communication and aptitude training</h2>
-        <div className="grid grid-2c">{COMMUNICATION_APTITUDE.map(extraCard)}</div>
+        <div className="grid-cards">{COMMUNICATION_APTITUDE.map(extraCard)}</div>
         <h2>30-day courses and Java and Python programs</h2>
         <p>{list.length} courses.</p>
-        <div className="grid grid-2c">{list.map(courseCard)}</div>
+        <div className="grid-cards">{list.map(courseCard)}</div>
       </>
     );
   } else if (area.slug === "technical-training") {
@@ -77,11 +77,11 @@ export default async function EducationAreaPage({ params }: Props) {
     content = (
       <>
         <h2>Communication and aptitude training</h2>
-        <div className="grid grid-2c">{COMMUNICATION_APTITUDE.map(extraCard)}</div>
+        <div className="grid-cards">{COMMUNICATION_APTITUDE.map(extraCard)}</div>
         {groups.map((g) => (
           <div key={g.domain.slug}>
             <h2>{g.domain.name}</h2>
-            <div className="grid grid-2c">{g.list.map(courseCard)}</div>
+            <div className="grid-cards">{g.list.map(courseCard)}</div>
           </div>
         ))}
       </>
@@ -91,7 +91,7 @@ export default async function EducationAreaPage({ params }: Props) {
     options = SPECIALIZATIONS.map((s) => ({ group: s, items: list.filter((p) => p.specialization === s).map((p) => p.title) }));
     content = (
       <>
-        <h2>{list.length} project topics</h2>
+        <h2>{list.length} project topics: 50 for each specialization</h2>
         <ProjectGrid projects={list} />
       </>
     );
@@ -104,9 +104,9 @@ export default async function EducationAreaPage({ params }: Props) {
     content = (
       <>
         <h2>Resume, portfolio and interview training</h2>
-        <div className="grid grid-2c">{CAREER_EXTRAS.map(extraCard)}</div>
+        <div className="grid-cards">{CAREER_EXTRAS.map(extraCard)}</div>
         <h2>Freelancing and digital skills courses</h2>
-        <div className="grid grid-2c">{list.map(courseCard)}</div>
+        <div className="grid-cards">{list.map(courseCard)}</div>
       </>
     );
   }
@@ -128,7 +128,6 @@ export default async function EducationAreaPage({ params }: Props) {
             <h2>What we deal in</h2>
             {area.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <ul className="ticks">{area.points.map((p) => <li key={p}>{p}</li>)}</ul>
-            {content}
           </div>
           <aside className="factbox enquire-box" id="enquire">
             <h2>Enquire Now</h2>
@@ -143,6 +142,9 @@ export default async function EducationAreaPage({ params }: Props) {
             />
           </aside>
         </div>
+      </section>
+      <section className="section section-tint area-list">
+        <div className="container">{content}</div>
       </section>
     </>
   );

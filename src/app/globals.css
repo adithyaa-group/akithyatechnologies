@@ -255,3 +255,18 @@ input, select, textarea { width: 100%; min-height: 44px; padding: 0.55rem 0.7rem
 .tags-small li { font-size: 0.8rem; padding: 0.15rem 0.55rem; }
 .card .card-actions .button { color: var(--white); }
 @media (max-width: 760px) { .grid-2c { grid-template-columns: minmax(0, 1fr); } }
+
+/* full-width listings: 4 across */
+.grid-cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-cards .card h3 { font-size: 1.05rem; }
+.grid-cards .card p { font-size: 0.93rem; }
+.area-list { border-top: 1px solid var(--line); }
+.area-list h2 { margin: 2.5rem 0 0.4rem; }
+.area-list h2:first-child { margin-top: 0; }
+.area-list > .container > p { margin: 0 0 1rem; color: var(--muted); }
+.pipeline { font-size: 0.82rem; color: var(--navy); background: var(--pale); border-radius: 6px; padding: 0.5rem 0.65rem; margin: 0.25rem 0 0.75rem; line-height: 1.5; }
+.pipeline strong { display: block; font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--blue-strong); margin-bottom: 0.15rem; }
+.show-more { text-align: center; margin-top: 1.75rem; }
+@media (max-width: 1280px) { .grid-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid-cards { grid-template-columns: minmax(0, 1fr); } }
