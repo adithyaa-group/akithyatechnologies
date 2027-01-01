@@ -293,14 +293,17 @@ input, select, textarea { width: 100%; min-height: 44px; padding: 0.55rem 0.7rem
 .card .lead { font-size: 1.1rem; color: var(--navy); font-weight: 500; }
 .faq-list { margin: 1.25rem 0 1.5rem; }
 .faq-list .faq:last-of-type { margin-bottom: 0; }
-.epigraph { background: var(--navy); color: #d6e3f2; padding: clamp(3rem, 7vw, 5rem) 0; text-align: center; background-image: linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px); background-size: 48px 48px; }
+.epigraph { background: var(--navy); color: #d6e3f2; padding: clamp(3rem, 7vw, 5rem) 0; text-align: left; background-image: linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px); background-size: 48px 48px; }
 .epigraph .eyebrow { color: var(--cyan); }
 .epigraph h2 { color: var(--white); margin: 0 0 1.75rem; }
-.epigraph blockquote { margin: 0 auto; max-width: 52rem; padding: 0; }
+.epigraph blockquote { margin: 0; max-width: 40rem; padding: 0; }
 .epigraph blockquote p { margin: 0 0 1rem; font: italic 500 clamp(1.05rem, 1.7vw, 1.3rem) var(--heading); line-height: 1.55; color: #eaf2fb; }
-.epigraph-by { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.15rem; align-items: center; color: #9fb7d1; }
+.epigraph-by { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.15rem; align-items: flex-start; color: #9fb7d1; }
 .epigraph-by strong { color: var(--white); font: 700 1.1rem var(--heading); }
 .epigraph-by::before { content: ""; width: 56px; height: 3px; background: var(--cyan); margin-bottom: 0.75rem; }
 @media (max-width: 1080px) { .subnav { top: 0; position: static; } }
 .steps-small { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--muted); line-height: 1.6; }
 .steps-small li + li { margin-top: 0.4rem; }
+.epigraph-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.epigraph-art img { display: block; width: 100%; max-width: 460px; height: auto; margin-left: auto; border-radius: var(--radius); border: 1px solid rgb(255 255 255 / 14%); box-shadow: 0 24px 60px rgb(0 0 0 / 45%); }
+@media (max-width: 900px) { .epigraph-grid { grid-template-columns: minmax(0, 1fr); } .epigraph-art img { margin: 0 auto; } }

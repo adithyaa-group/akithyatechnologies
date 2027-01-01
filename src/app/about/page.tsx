@@ -154,16 +154,21 @@ export default async function AboutPage({ searchParams }: Props) {
       </section>
 
       <section className="epigraph anchor" id="epigraph" aria-labelledby="epigraph-title">
-        <div className="container">
-          <p className="eyebrow">From the desk of our CEO</p>
-          <h2 id="epigraph-title">Epigraph</h2>
-          <blockquote>
-            {EPIGRAPH.map((line) => <p key={line}>{line}</p>)}
-          </blockquote>
-          <p className="epigraph-by">
-            {company.ceoName ? <strong>{company.ceoName}</strong> : null}
-            <span>{company.ceoTitle}, {site.name}</span>
-          </p>
+        <div className="container epigraph-grid">
+          <div className="epigraph-text">
+            <p className="eyebrow">From CEO&apos;s Desk</p>
+            <h2 id="epigraph-title">Epigraph</h2>
+            <blockquote>
+              {EPIGRAPH.map((line) => <p key={line}>{line}</p>)}
+            </blockquote>
+            <p className="epigraph-by">
+              <strong>{company.ceoName}, {company.ceoTitle}</strong>
+            </p>
+          </div>
+          <div className="epigraph-art">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/ceo-epigraph.jpg" width={1122} height={1402} alt="A figure with a red cape and a glowing sword stands on a rock, facing a mountain path that climbs through battles to a golden trophy at the summit." loading="lazy" />
+          </div>
         </div>
       </section>
 

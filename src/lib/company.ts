@@ -6,8 +6,8 @@ export const company = {
   founded: env("COMPANY_FOUNDED"),
   location: env("COMPANY_LOCATION"),
   legalName: env("COMPANY_LEGAL_NAME"),
-  ceoName: env("CEO_NAME"),
-  ceoTitle: env("CEO_TITLE") ?? "Chief Executive Officer",
+  ceoName: env("CEO_NAME") ?? "Adithya Krishna",
+  ceoTitle: env("CEO_TITLE") ?? "Founder & CEO",
 };
 
 export const EPIGRAPH = [
