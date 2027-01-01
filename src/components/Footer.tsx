@@ -28,13 +28,13 @@ export default function Footer() {
         <nav aria-label="Company">
           <h2>Company</h2>
           <Link href="/about">About</Link>
-          <Link href="/faqs">FAQs</Link>
+          <Link href="/about#faqs">FAQs</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
         </nav>
         <div>
           <h2>Contact</h2>
-          <Link href="/contact">Send an enquiry</Link>
+          <Link href="/about#enquire">Send an enquiry</Link>
           {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
           {site.phone && <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>}
           {site.whatsapp && (

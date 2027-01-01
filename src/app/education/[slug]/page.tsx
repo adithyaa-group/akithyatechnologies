@@ -45,6 +45,16 @@ const extraCard = (e: Extra) => (
   <ItemCard key={e.slug} image={extraPhoto(e.slug)} title={e.title} text={e.text} topics={e.topics} />
 );
 
+const group = (title: string, note: string, body: React.ReactNode) => (
+  <div className="area-group" key={title}>
+    <div className="group-head">
+      <h2>{title}</h2>
+      <p>{note}</p>
+    </div>
+    {body}
+  </div>
+);
+
 export default async function EducationAreaPage({ params }: Props) {
   const area = getArea((await params).slug);
   if (!area) notFound();
@@ -61,11 +71,8 @@ export default async function EducationAreaPage({ params }: Props) {
     ];
     content = (
       <>
-        <h2>Communication and aptitude training</h2>
-        <div className="grid-cards">{COMMUNICATION_APTITUDE.map(extraCard)}</div>
-        <h2>30-day courses and Java and Python programs</h2>
-        <p>{list.length} courses.</p>
-        <div className="grid-cards">{list.map(courseCard)}</div>
+        {group("Communication and aptitude training", `${COMMUNICATION_APTITUDE.length} programs`, <div className="grid-cards">{COMMUNICATION_APTITUDE.map(extraCard)}</div>)}
+        {group("30-day courses and Java and Python programs", `${list.length} courses`, <div className="grid-cards">{list.map(courseCard)}</div>)}
       </>
     );
   } else if (area.slug === "technical-training") {
@@ -76,25 +83,14 @@ export default async function EducationAreaPage({ params }: Props) {
     ];
     content = (
       <>
-        <h2>Communication and aptitude training</h2>
-        <div className="grid-cards">{COMMUNICATION_APTITUDE.map(extraCard)}</div>
-        {groups.map((g) => (
-          <div key={g.domain.slug}>
-            <h2>{g.domain.name}</h2>
-            <div className="grid-cards">{g.list.map(courseCard)}</div>
-          </div>
-        ))}
+        {group("Communication and aptitude training", `${COMMUNICATION_APTITUDE.length} programs`, <div className="grid-cards">{COMMUNICATION_APTITUDE.map(extraCard)}</div>)}
+        {groups.map((g) => group(g.domain.name, `${g.list.length} ${g.list.length === 1 ? "course" : "courses"}`, <div className="grid-cards">{g.list.map(courseCard)}</div>))}
       </>
     );
   } else if (area.slug === "mini-project-mentorship" || area.slug === "major-project-mentorship") {
     const list = projectsByLevel(area.slug === "mini-project-mentorship" ? "mini" : "major");
     options = SPECIALIZATIONS.map((s) => ({ group: s, items: list.filter((p) => p.specialization === s).map((p) => p.title) }));
-    content = (
-      <>
-        <h2>{list.length} project topics: 50 for each specialization</h2>
-        <ProjectGrid projects={list} />
-      </>
-    );
+    content = group(`${list.length} project topics`, "50 for each specialization", <ProjectGrid projects={list} />);
   } else {
     const list = courses.filter((c) => domainOf(c.domain).slug === "freelancing-digital-skills").sort(byLength);
     options = [
@@ -103,10 +99,8 @@ export default async function EducationAreaPage({ params }: Props) {
     ];
     content = (
       <>
-        <h2>Resume, portfolio and interview training</h2>
-        <div className="grid-cards">{CAREER_EXTRAS.map(extraCard)}</div>
-        <h2>Freelancing and digital skills courses</h2>
-        <div className="grid-cards">{list.map(courseCard)}</div>
+        {group("Resume, portfolio and interview training", `${CAREER_EXTRAS.length} programs`, <div className="grid-cards">{CAREER_EXTRAS.map(extraCard)}</div>)}
+        {group("Freelancing and digital skills courses", `${list.length} courses`, <div className="grid-cards">{list.map(courseCard)}</div>)}
       </>
     );
   }

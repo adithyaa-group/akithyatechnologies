@@ -9,7 +9,6 @@ const links = [
   { href: "/education", label: "Education" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
-  { href: "/faqs", label: "FAQs" },
 ];
 
 export default function Header() {
@@ -48,7 +47,7 @@ export default function Header() {
           {links.slice(1).map((link) => (
             <Link key={link.href} href={link.href} aria-current={current(link.href)}>{link.label}</Link>
           ))}
-          <Link href="/contact" className="button button-small">Enquire Now</Link>
+          <Link href="/about#enquire" className="button button-small">Enquire Now</Link>
         </nav>
       </div>
     </header>
